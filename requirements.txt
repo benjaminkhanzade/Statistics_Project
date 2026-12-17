@@ -1,9 +1,15 @@
-# Reproducible descriptive analysis uses Python standard library only.
-# Phase 2 vector plots/report PDF and page rendering:
-reportlab>=4.2,<6
+# Python 3.11 or higher required (SciPy 1.11.4 supports 3.11 and 3.12).
+# Analysis, reports, and Phase 2 figure rendering (tested together):
+numpy==1.26.4
+scipy==1.11.4
+reportlab==4.0.7
+pillow==13.0.0
+pypdfium2==5.15.2
+
+# Additional PDF/text tooling retained for existing workflows:
 arabic-reshaper>=3.0,<4
 python-bidi>=0.6,<1
 pypdf>=5,<7
-pypdfium2>=4.28,<6
+
 # The TeX source also requires a local pdfLaTeX/XeLaTeX installation with:
 # geometry, booktabs, graphicx, amsmath, hyperref, caption, and float.

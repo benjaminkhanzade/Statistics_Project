@@ -1,0 +1,617 @@
+{
+  "design": {
+    "phase": 3,
+    "purpose": "hypothesis testing and confidence intervals",
+    "primary_comparisons": "4-group cognitive status differences",
+    "n": 864,
+    "alpha": 0.05,
+    "multiple_comparison_correction": "Bonferroni for rank post-hoc tests; Tukey HSD for ANOVA",
+    "non_parametric_rationale": "MoCA is bounded and left-skewed; see Shapiro-Wilk results",
+    "seed": 42,
+    "bootstrap_resamples": 10000,
+    "software": {
+      "python": "3.12.4",
+      "scipy": "1.11.4",
+      "reportlab": "4.0.7"
+    },
+    "volume_definition": "mean of positive left and right volumes in mm3"
+  },
+  "normality_assessment": {
+    "overall": {
+      "MOCATOTS": {
+        "n": 856,
+        "W": 0.9001715183258057,
+        "p_value": 3.6121458067196135e-23,
+        "interpretation": "Reject normality"
+      },
+      "Volume": {
+        "n": 864,
+        "W": 0.9699268937110901,
+        "p_value": 2.3233817213891284e-12,
+        "interpretation": "Reject normality"
+      }
+    },
+    "volume_by_group": {
+      "1": {
+        "n": 567,
+        "W": 0.991956353187561,
+        "p_value": 0.0036751755978912115,
+        "interpretation": "Reject normality"
+      },
+      "2": {
+        "n": 6,
+        "W": 0.9786365032196045,
+        "p_value": 0.9445827603340149,
+        "interpretation": "Do not reject normality"
+      },
+      "3": {
+        "n": 203,
+        "W": 0.9243472814559937,
+        "p_value": 1.0094520774828197e-08,
+        "interpretation": "Reject normality"
+      },
+      "4": {
+        "n": 88,
+        "W": 0.9576212763786316,
+        "p_value": 0.005784983746707439,
+        "interpretation": "Reject normality"
+      }
+    }
+  },
+  "group_comparison_moca": {
+    "test": "Kruskal-Wallis H",
+    "statistic": 316.06561407497014,
+    "p_value": 3.314516859052924e-68,
+    "df": 3,
+    "group_ns": {
+      "1": 562,
+      "2": 6,
+      "3": 202,
+      "4": 86
+    },
+    "group_medians": {
+      "1": 26.0,
+      "2": 26.9,
+      "3": 22.700000000000003,
+      "4": 18.0
+    },
+    "posthoc": [
+      {
+        "test": "Mann-Whitney U",
+        "n_first": 562,
+        "n_second": 6,
+        "U": 1450.5,
+        "p": 0.5551560916939584,
+        "effect_size_rank_biserial": -0.13967971530249113,
+        "hodges_lehmann_shift": -0.8000000000000007,
+        "median_difference_hodges_lehmann": -0.8000000000000007,
+        "ci_lower": -1.6000000000000014,
+        "ci_upper": 0.1999999999999993,
+        "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference",
+        "pair": "1vs2",
+        "p_adjusted": 1.0,
+        "significant": false
+      },
+      {
+        "test": "Mann-Whitney U",
+        "n_first": 562,
+        "n_second": 202,
+        "U": 93569.5,
+        "p": 7.332745834199937e-43,
+        "effect_size_rank_biserial": 0.648453190514781,
+        "hodges_lehmann_shift": 3.599999999999998,
+        "median_difference_hodges_lehmann": 3.599999999999998,
+        "ci_lower": 3.0,
+        "ci_upper": 4.0,
+        "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference",
+        "pair": "1vs3",
+        "p_adjusted": 4.3996475005199623e-42,
+        "significant": true
+      },
+      {
+        "test": "Mann-Whitney U",
+        "n_first": 562,
+        "n_second": 86,
+        "U": 45338.0,
+        "p": 2.1889690461878333e-39,
+        "effect_size_rank_biserial": 0.8761069270876438,
+        "hodges_lehmann_shift": 8.0,
+        "median_difference_hodges_lehmann": 8.0,
+        "ci_lower": 7.399999999999999,
+        "ci_upper": 8.2,
+        "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference",
+        "pair": "1vs4",
+        "p_adjusted": 1.3133814277127e-38,
+        "significant": true
+      },
+      {
+        "test": "Mann-Whitney U",
+        "n_first": 6,
+        "n_second": 202,
+        "U": 1015.5,
+        "p": 0.00472322290845068,
+        "effect_size_rank_biserial": 0.6757425742574257,
+        "hodges_lehmann_shift": 4.0,
+        "median_difference_hodges_lehmann": 4.0,
+        "ci_lower": 3.0,
+        "ci_upper": 5.0,
+        "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference",
+        "pair": "2vs3",
+        "p_adjusted": 0.02833933745070408,
+        "significant": true
+      },
+      {
+        "test": "Mann-Whitney U",
+        "n_first": 6,
+        "n_second": 86,
+        "U": 483.5,
+        "p": 0.0003661874766806466,
+        "effect_size_rank_biserial": 0.874031007751938,
+        "hodges_lehmann_shift": 8.399999999999999,
+        "median_difference_hodges_lehmann": 8.399999999999999,
+        "ci_lower": 6.800000000000001,
+        "ci_upper": 10.0,
+        "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference",
+        "pair": "2vs4",
+        "p_adjusted": 0.0021971248600838795,
+        "significant": true
+      },
+      {
+        "test": "Mann-Whitney U",
+        "n_first": 202,
+        "n_second": 86,
+        "U": 13449.5,
+        "p": 1.5761099979084878e-13,
+        "effect_size_rank_biserial": 0.5484112364724845,
+        "hodges_lehmann_shift": 4.0,
+        "median_difference_hodges_lehmann": 4.0,
+        "ci_lower": 4.0,
+        "ci_upper": 5.0,
+        "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference",
+        "pair": "3vs4",
+        "p_adjusted": 9.456659987450928e-13,
+        "significant": true
+      }
+    ],
+    "H": 316.06561407497014,
+    "effect_size_epsilon_squared": 0.36744790384386167
+  },
+  "group_comparison_volume": {
+    "test": "Kruskal-Wallis H",
+    "statistic": 40.86752488122873,
+    "p_value": 6.9762284969060185e-09,
+    "df": 3,
+    "group_ns": {
+      "1": 567,
+      "2": 6,
+      "3": 203,
+      "4": 88
+    },
+    "group_medians": {
+      "1": 1536.0,
+      "2": 1623.25,
+      "3": 1470.0,
+      "4": 1225.5
+    },
+    "posthoc": [
+      {
+        "test": "Mann-Whitney U",
+        "n_first": 567,
+        "n_second": 6,
+        "U": 1345.0,
+        "p": 0.3781731020159499,
+        "effect_size_rank_biserial": -0.20928865373309813,
+        "hodges_lehmann_shift": -88.75,
+        "median_difference_hodges_lehmann": -88.75,
+        "ci_lower": -193.0,
+        "ci_upper": 9.0,
+        "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference",
+        "pair": "1vs2",
+        "p_adjusted": 1.0,
+        "significant": false
+      },
+      {
+        "test": "Mann-Whitney U",
+        "n_first": 567,
+        "n_second": 203,
+        "U": 62719.0,
+        "p": 0.05737962075122346,
+        "effect_size_rank_biserial": 0.08980808159790099,
+        "hodges_lehmann_shift": 56.0,
+        "median_difference_hodges_lehmann": 56.0,
+        "ci_lower": 27.0,
+        "ci_upper": 84.5,
+        "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference",
+        "pair": "1vs3",
+        "p_adjusted": 0.34427772450734073,
+        "significant": false
+      },
+      {
+        "test": "Mann-Whitney U",
+        "n_first": 567,
+        "n_second": 88,
+        "U": 35403.0,
+        "p": 2.450259930900194e-10,
+        "effect_size_rank_biserial": 0.41907166907166915,
+        "hodges_lehmann_shift": 278.5,
+        "median_difference_hodges_lehmann": 278.5,
+        "ci_lower": 239.5,
+        "ci_upper": 318.5,
+        "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference",
+        "pair": "1vs4",
+        "p_adjusted": 1.4701559585401164e-09,
+        "significant": true
+      },
+      {
+        "test": "Mann-Whitney U",
+        "n_first": 6,
+        "n_second": 203,
+        "U": 777.5,
+        "p": 0.2498498358102028,
+        "effect_size_rank_biserial": 0.27668308702791466,
+        "hodges_lehmann_shift": 147.5,
+        "median_difference_hodges_lehmann": 147.5,
+        "ci_lower": 23.0,
+        "ci_upper": 269.0,
+        "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference",
+        "pair": "2vs3",
+        "p_adjusted": 1.0,
+        "significant": false
+      },
+      {
+        "test": "Mann-Whitney U",
+        "n_first": 6,
+        "n_second": 88,
+        "U": 421.5,
+        "p": 0.015166176685202737,
+        "effect_size_rank_biserial": 0.5965909090909092,
+        "hodges_lehmann_shift": 380.5,
+        "median_difference_hodges_lehmann": 380.5,
+        "ci_lower": 252.5,
+        "ci_upper": 499.0,
+        "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference",
+        "pair": "2vs4",
+        "p_adjusted": 0.09099706011121642,
+        "significant": false
+      },
+      {
+        "test": "Mann-Whitney U",
+        "n_first": 203,
+        "n_second": 88,
+        "U": 11662.5,
+        "p": 3.4625452776960464e-05,
+        "effect_size_rank_biserial": 0.3056986117330944,
+        "hodges_lehmann_shift": 218.0,
+        "median_difference_hodges_lehmann": 218.0,
+        "ci_lower": 168.5,
+        "ci_upper": 266.0,
+        "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference",
+        "pair": "3vs4",
+        "p_adjusted": 0.00020775271666176277,
+        "significant": true
+      }
+    ],
+    "levene_median_centered": {
+      "statistic": 6.907992909841465,
+      "p_value": 0.00013432880260222577
+    },
+    "H": 40.86752488122873,
+    "effect_size_epsilon_squared": 0.04403200567584736
+  },
+  "correlations": [
+    {
+      "variables": "MoCA vs volume",
+      "method": "Spearman",
+      "n": 856,
+      "rho": 0.22067143677844825,
+      "p_value": 6.688201407267784e-11,
+      "ci_lower": 0.15597037858873677,
+      "ci_upper": 0.2834869578238111,
+      "ci_method": "Approximate Fisher z interval; limited accuracy for small samples and ties"
+    },
+    {
+      "variables": "MoCA vs volume: group 1",
+      "method": "Spearman",
+      "n": 562,
+      "rho": 0.11981155305446303,
+      "p_value": 0.004451678755337823,
+      "ci_lower": 0.03747463143505253,
+      "ci_upper": 0.2005326663010722,
+      "ci_method": "Approximate Fisher z interval; limited accuracy for small samples and ties"
+    },
+    {
+      "variables": "MoCA vs volume: group 2",
+      "method": "Spearman",
+      "n": 6,
+      "rho": 0.7714285714285715,
+      "p_value": 0.07239650145772594,
+      "ci_lower": -0.10732436824253763,
+      "ci_upper": 0.973511637634403,
+      "ci_method": "Approximate Fisher z interval; limited accuracy for small samples and ties"
+    },
+    {
+      "variables": "MoCA vs volume: group 3",
+      "method": "Spearman",
+      "n": 202,
+      "rho": 0.21720525700911017,
+      "p_value": 0.0019023767817254753,
+      "ci_lower": 0.0816010982123558,
+      "ci_upper": 0.34491387602966206,
+      "ci_method": "Approximate Fisher z interval; limited accuracy for small samples and ties"
+    },
+    {
+      "variables": "MoCA vs volume: group 4",
+      "method": "Spearman",
+      "n": 86,
+      "rho": 0.1045972980973055,
+      "p_value": 0.337844082426511,
+      "ci_lower": -0.10970935688382501,
+      "ci_upper": 0.30961114562735625,
+      "ci_method": "Approximate Fisher z interval; limited accuracy for small samples and ties"
+    },
+    {
+      "variables": "MoCA vs age",
+      "method": "Spearman",
+      "n": 856,
+      "rho": -0.22728188044589764,
+      "p_value": 1.717477158891014e-11,
+      "ci_lower": -0.2898745512715025,
+      "ci_upper": -0.1627532085133857,
+      "ci_method": "Approximate Fisher z interval; limited accuracy for small samples and ties"
+    },
+    {
+      "variables": "Volume vs age",
+      "method": "Spearman",
+      "n": 864,
+      "rho": -0.17547736157691227,
+      "p_value": 2.0936903600306152e-07,
+      "ci_lower": -0.23937206006788356,
+      "ci_upper": -0.11006934564119328,
+      "ci_method": "Approximate Fisher z interval; limited accuracy for small samples and ties"
+    }
+  ],
+  "confidence_intervals": [
+    {
+      "group": 1,
+      "variable": "MOCATOTS",
+      "n": 562,
+      "estimate": "median",
+      "value": 26.0,
+      "ci_lower": 26.0,
+      "ci_upper": 26.0,
+      "ci_width": 0.0,
+      "method": "percentile bootstrap (n=10000, seed=42)"
+    },
+    {
+      "group": 1,
+      "variable": "Volume (mm3)",
+      "n": 567,
+      "estimate": "mean",
+      "value": 1538.4611992945327,
+      "ci_lower": 1512.6418871252206,
+      "ci_upper": 1565.5389770723104,
+      "ci_width": 52.89708994708985,
+      "method": "percentile bootstrap (n=10000, seed=42)"
+    },
+    {
+      "group": 2,
+      "variable": "MOCATOTS",
+      "n": 6,
+      "estimate": "median",
+      "value": 26.9,
+      "ci_lower": 23.0,
+      "ci_upper": 28.7,
+      "ci_width": 5.699999999999999,
+      "method": "percentile bootstrap (n=10000, seed=42)"
+    },
+    {
+      "group": 2,
+      "variable": "Volume (mm3)",
+      "n": 6,
+      "estimate": "mean",
+      "value": 1618.9166666666667,
+      "ci_lower": 1430.1473129262702,
+      "ci_upper": 1807.6860204070633,
+      "ci_width": 377.53870748079316,
+      "method": "Student t interval"
+    },
+    {
+      "group": 3,
+      "variable": "MOCATOTS",
+      "n": 202,
+      "estimate": "median",
+      "value": 22.700000000000003,
+      "ci_lower": 22.0,
+      "ci_upper": 23.0,
+      "ci_width": 1.0,
+      "method": "percentile bootstrap (n=10000, seed=42)"
+    },
+    {
+      "group": 3,
+      "variable": "Volume (mm3)",
+      "n": 203,
+      "estimate": "mean",
+      "value": 1499.2660098522167,
+      "ci_lower": 1436.5256157635467,
+      "ci_upper": 1564.493842364532,
+      "ci_width": 127.96822660098519,
+      "method": "percentile bootstrap (n=10000, seed=42)"
+    },
+    {
+      "group": 4,
+      "variable": "MOCATOTS",
+      "n": 86,
+      "estimate": "median",
+      "value": 18.0,
+      "ci_lower": 17.0,
+      "ci_upper": 19.5,
+      "ci_width": 2.5,
+      "method": "percentile bootstrap (n=10000, seed=42)"
+    },
+    {
+      "group": 4,
+      "variable": "Volume (mm3)",
+      "n": 88,
+      "estimate": "mean",
+      "value": 1292.215909090909,
+      "ci_lower": 1208.252130681818,
+      "ci_upper": 1376.8586647727273,
+      "ci_width": 168.60653409090924,
+      "method": "percentile bootstrap (n=10000, seed=42)"
+    }
+  ],
+  "key_contrasts": {
+    "normal_vs_dementia_moca": {
+      "test": "Mann-Whitney U",
+      "n_first": 562,
+      "n_second": 86,
+      "U": 45338.0,
+      "p": 2.1889690461878333e-39,
+      "effect_size_rank_biserial": 0.8761069270876438,
+      "hodges_lehmann_shift": 8.0,
+      "median_difference_hodges_lehmann": 8.0,
+      "ci_lower": 7.399999999999999,
+      "ci_upper": 8.2,
+      "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference"
+    },
+    "normal_vs_dementia_volume": {
+      "test": "Mann-Whitney U",
+      "n_first": 567,
+      "n_second": 88,
+      "U": 35403.0,
+      "p": 2.450259930900194e-10,
+      "effect_size_rank_biserial": 0.41907166907166915,
+      "hodges_lehmann_shift": 278.5,
+      "median_difference_hodges_lehmann": 278.5,
+      "ci_lower": 239.5,
+      "ci_upper": 318.5,
+      "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference"
+    },
+    "mci_vs_dementia_moca": {
+      "test": "Mann-Whitney U",
+      "n_first": 202,
+      "n_second": 86,
+      "U": 13449.5,
+      "p": 1.5761099979084878e-13,
+      "effect_size_rank_biserial": 0.5484112364724845,
+      "hodges_lehmann_shift": 4.0,
+      "median_difference_hodges_lehmann": 4.0,
+      "ci_lower": 4.0,
+      "ci_upper": 5.0,
+      "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference"
+    },
+    "mci_vs_dementia_volume": {
+      "test": "Mann-Whitney U",
+      "n_first": 203,
+      "n_second": 88,
+      "U": 11662.5,
+      "p": 3.4625452776960464e-05,
+      "effect_size_rank_biserial": 0.3056986117330944,
+      "hodges_lehmann_shift": 218.0,
+      "median_difference_hodges_lehmann": 218.0,
+      "ci_lower": 168.5,
+      "ci_upper": 266.0,
+      "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference"
+    }
+  },
+  "stratified_analysis_sex": {
+    "Male": {
+      "n": 369,
+      "group_ns": {
+        "1": 214,
+        "2": 3,
+        "3": 117,
+        "4": 35
+      },
+      "H": 133.53980724912782,
+      "df": 3,
+      "p_value": 9.336006367688991e-29
+    },
+    "Female": {
+      "n": 487,
+      "group_ns": {
+        "1": 348,
+        "2": 3,
+        "3": 85,
+        "4": 51
+      },
+      "H": 180.44667175865004,
+      "df": 3,
+      "p_value": 7.063251471589157e-39
+    },
+    "interaction_normal_vs_dementia": {
+      "method": "Two-sided permutation test of male-minus-female rank-biserial contrast; sex labels shuffled within status group",
+      "male_rank_biserial": 0.8256341789052069,
+      "female_rank_biserial": 0.9100743745774171,
+      "difference": -0.08444019567221028,
+      "permutations": 2000,
+      "seed": 43,
+      "p_value": 0.20689655172413793
+    }
+  },
+  "stratified_analysis_age": {
+    "65-74": {
+      "variables": "MoCA vs volume",
+      "method": "Spearman",
+      "n": 586,
+      "rho": 0.1383608421734395,
+      "p_value": 0.0007840196636641528,
+      "ci_lower": 0.05801540292202384,
+      "ci_upper": 0.21692543724015564,
+      "ci_method": "Approximate Fisher z interval; limited accuracy for small samples and ties"
+    },
+    "75+": {
+      "variables": "MoCA vs volume",
+      "method": "Spearman",
+      "n": 270,
+      "rho": 0.2868437261088029,
+      "p_value": 1.646787823640644e-06,
+      "ci_lower": 0.1734056307794693,
+      "ci_upper": 0.39277028748713483,
+      "ci_method": "Approximate Fisher z interval; limited accuracy for small samples and ties"
+    },
+    "heterogeneity": {
+      "method": "Approximate Fisher z comparison of independent Spearman correlations; ties may affect accuracy",
+      "z": -2.10931655414685,
+      "p_value": 0.0349172668337301
+    }
+  },
+  "sensitivity_volume_cutpoint": {
+    "method": "MCI/dementia prevalence at or below versus above each volume cutpoint; ties assigned below",
+    "contrasts": [
+      {
+        "cutpoint": "lower tertile",
+        "volume_mm3": 1349.3333333333333,
+        "lower_n": 288,
+        "upper_n": 576,
+        "lower_cases": 130,
+        "upper_cases": 161,
+        "lower_prevalence": 0.4513888888888889,
+        "upper_prevalence": 0.2795138888888889,
+        "prevalence_difference": 0.171875
+      },
+      {
+        "cutpoint": "median",
+        "volume_mm3": 1503.0,
+        "lower_n": 433,
+        "upper_n": 431,
+        "lower_cases": 175,
+        "upper_cases": 116,
+        "lower_prevalence": 0.40415704387990764,
+        "upper_prevalence": 0.2691415313225058,
+        "prevalence_difference": 0.13501551255740185
+      },
+      {
+        "cutpoint": "upper tertile",
+        "volume_mm3": 1637.1666666666665,
+        "lower_n": 576,
+        "upper_n": 288,
+        "lower_cases": 207,
+        "upper_cases": 84,
+        "lower_prevalence": 0.359375,
+        "upper_prevalence": 0.2916666666666667,
+        "prevalence_difference": 0.06770833333333331
+      }
+    ]
+  }
+}

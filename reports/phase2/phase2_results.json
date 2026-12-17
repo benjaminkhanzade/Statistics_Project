@@ -232,6 +232,7 @@
       "n": 856,
       "mean": 24.133411214953274,
       "variance_population_divisor_n": 16.074023877631234,
+      "variance_sample_divisor_n_minus_1": 16.092823905558287,
       "median": 25.0,
       "q1": 22.0,
       "q3": 27.0,
@@ -247,6 +248,7 @@
       "n": 864,
       "mean": 1504.7303240740741,
       "variance_population_divisor_n": 140177.41801563572,
+      "variance_sample_divisor_n_minus_1": 140339.84839572335,
       "median": 1503.0,
       "q1": 1280.375,
       "q3": 1710.125,
@@ -257,6 +259,22 @@
       "fence_high": 2354.75,
       "outliers_1_5_iqr": 19,
       "skewness_moment": 0.6544942443099222
+    }
+  },
+  "normality_tests": {
+    "MOCATOTS": {
+      "n": 856,
+      "W": 0.9001715183258057,
+      "p_value": 3.6121458067196135e-23,
+      "alpha": 0.05,
+      "interpretation": "Reject normality"
+    },
+    "bilateral_entorhinal_volume_mm3": {
+      "n": 864,
+      "W": 0.9699268937110901,
+      "p_value": 2.3233817213891284e-12,
+      "alpha": 0.05,
+      "interpretation": "Reject normality"
     }
   },
   "association": {

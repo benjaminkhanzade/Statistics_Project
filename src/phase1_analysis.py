@@ -51,7 +51,7 @@ def summary(xs):
     skew = (len(xs) * sum((x-mean)**3 for x in xs) /
             ((len(xs)-1)*(len(xs)-2)*sd**3)) if len(xs)>2 and sd else 0.0
     return {"n": len(xs), "mean": mean, "skewness": skew,
-            "sd": sd,
+            "sd": sd, "variance_sample": statistics.variance(xs) if len(xs) > 1 else None,
             "min": min(xs), "q1": q1, "median": med, "q3": q3,
             "iqr": q3-q1, "max": max(xs)}
 
@@ -320,7 +320,7 @@ def main():
       "files":{"UDS":"data/udslong_imputed.csv","MRI":"data/mriscanclean.csv","adjacency":"data/combined_adjacency_matrix.csv"},
       "design":{"analysis_unit":"unique participant (NACCID)","age_eligibility":"NACCAGE >= 65 years; operational definition of older adult for this analysis","study_type":"observational clinical/research cohort; supplied subset; not population-representative",
         "visits":"one row per unique NACCID in each supplied file; encounter dates and IDs absent, so number/timing of actual visits and MRI-to-UDS temporal matching cannot be determined",
-        "collection_period":"not provided in local files","receipt_date":"not provided","imputation":"UDS filename says imputed; method, variables, and original missingness mask were not supplied"},
+        "collection_period":"not provided in local files","receipt_date":"not provided","imputation":"UDS filename says imputed; method, variables, and original missingness mask were not supplied", "variance_convention":"Sample variance uses divisor n-1 and sample SD its square root; variance is undefined for n < 2. This estimates variability in the underlying population rather than the empirical distribution."},
       "linkage":{"UDS_rows":len(uds),"MRI_rows":len(mri),"unique_UDS_NACCID":len(set(ids_u),),"unique_MRI_NACCID":len(set(ids_m)),
         "common_participants":len(common),"unmatched_UDS":len(unmatched_u),"unmatched_MRI":len(unmatched_m),
         "linked_participants_before_age_restriction":linked_n,"analytic_participants_age_65_plus":len(records),
@@ -341,7 +341,7 @@ def main():
     (OUT/"phase1_results.json").write_text(json.dumps(result,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
 
     write_csv(OUT/"descriptive_statistics.csv",[{"variable":k,**v} for k,v in stat.items()],
-        ["variable","n","mean","sd","skewness","min","q1","median","q3","iqr","max"])
+        ["variable","n","mean","sd","variance_sample","skewness","min","q1","median","q3","iqr","max"])
     write_csv(OUT/"categorical_frequencies.csv",[{"variable":k,**e} for k,entries in cat.items() for e in entries],
         ["variable","code","label","n","percent"])
     group_rows=[]
@@ -351,7 +351,7 @@ def main():
         row.update({"entorhinal_"+s:x for s,x in v["ENTORHINAL_BILATERAL_AVGTH_mm"].items()})
         group_rows.append(row)
     write_csv(OUT/"group_summaries.csv",group_rows,
-        ["status_code","status","n","moca_n","moca_mean","moca_sd","moca_skewness","moca_min","moca_q1","moca_median","moca_q3","moca_iqr","moca_max","entorhinal_n","entorhinal_mean","entorhinal_sd","entorhinal_skewness","entorhinal_min","entorhinal_q1","entorhinal_median","entorhinal_q3","entorhinal_iqr","entorhinal_max"])
+        ["status_code","status","n","moca_n","moca_mean","moca_sd","moca_variance_sample","moca_skewness","moca_min","moca_q1","moca_median","moca_q3","moca_iqr","moca_max","entorhinal_n","entorhinal_mean","entorhinal_sd","entorhinal_variance_sample","entorhinal_skewness","entorhinal_min","entorhinal_q1","entorhinal_median","entorhinal_q3","entorhinal_iqr","entorhinal_max"])
     write_csv(OUT/"missingness.csv",missingness,["variable","n_valid","n_unavailable","percent_unavailable"])
     print(json.dumps({"linkage":result["linkage"],"stats":stat,"status":cat["NACCUDSD"],"invalid_MOCATOTS":dict(invalid),"figures":len(result["figure_files"])},ensure_ascii=False,indent=2))
 

@@ -1,5 +1,7 @@
 # Statistics Project: NACC UDS + MRI
 
+Python 3.11 or higher required. SciPy 1.11.4 supports Python 3.11 and 3.12; use one of these versions with the pinned requirements.
+
 This repository contains an individual, five-phase statistics project using a prepared multimodal NACC subset. Phase 1 now focuses on the relationship between MoCA (`MOCATOTS`) and entorhinal volume and thickness among older adults (age 65+). The question, unit of analysis, sample rule, and limitations are documented in the [project card](PROJECT_CARD.md).
 
 ## Phase 1 files
@@ -21,6 +23,13 @@ This repository contains an individual, five-phase statistics project using a pr
 - Generated report PDF: `reports/phase2.pdf`
 - Machine-readable results and audit tables: `reports/phase2/`
 - Vector plots (PDF and SVG): `figures/phase2/`
+
+## Phase 3 inference
+
+- Run `python3 src/phase3_analysis.py` after installing the requirements.
+- The script writes aggregate results and the report to `reports/phase3/` and vector figures to `figures/phase3/`.
+- Rank-based post-hoc p-values use Bonferroni correction; confidence intervals for the Hodges–Lehmann shift are approximate and unadjusted. Spearman intervals use a Fisher transformation and can be inaccurate for small groups and ties. The bootstrap uses 10,000 resamples and a fixed seed.
+- Phase 1 uses sample variance (n−1); Phase 2 also reports empirical distribution variance (n), which describes the observed distribution rather than estimating a population variance.
 
 From the repository root, install the Python report dependencies and run:
 
