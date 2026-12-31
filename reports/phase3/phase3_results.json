@@ -84,10 +84,18 @@
         "p": 0.5551560916939584,
         "effect_size_rank_biserial": -0.13967971530249113,
         "hodges_lehmann_shift": -0.8000000000000007,
-        "median_difference_hodges_lehmann": -0.8000000000000007,
-        "ci_lower": -1.6000000000000014,
-        "ci_upper": 0.1999999999999993,
-        "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference",
+        "ci_lower": -3.3999999999999986,
+        "ci_upper": 3.0,
+        "ci_components": [
+          {
+            "lower": -3.3999999999999986,
+            "upper": 3.0,
+            "lower_closed": false,
+            "upper_closed": false
+          }
+        ],
+        "ci_level": 0.9916666666666667,
+        "ci_method": "Inversion of continuity- and tie-corrected asymptotic Mann-Whitney tests under a common shift",
         "pair": "1vs2",
         "p_adjusted": 1.0,
         "significant": false
@@ -100,10 +108,18 @@
         "p": 7.332745834199937e-43,
         "effect_size_rank_biserial": 0.648453190514781,
         "hodges_lehmann_shift": 3.599999999999998,
-        "median_difference_hodges_lehmann": 3.599999999999998,
         "ci_lower": 3.0,
         "ci_upper": 4.0,
-        "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference",
+        "ci_components": [
+          {
+            "lower": 3.0,
+            "upper": 4.0,
+            "lower_closed": true,
+            "upper_closed": true
+          }
+        ],
+        "ci_level": 0.9916666666666667,
+        "ci_method": "Inversion of continuity- and tie-corrected asymptotic Mann-Whitney tests under a common shift",
         "pair": "1vs3",
         "p_adjusted": 4.3996475005199623e-42,
         "significant": true
@@ -116,10 +132,18 @@
         "p": 2.1889690461878333e-39,
         "effect_size_rank_biserial": 0.8761069270876438,
         "hodges_lehmann_shift": 8.0,
-        "median_difference_hodges_lehmann": 8.0,
-        "ci_lower": 7.399999999999999,
-        "ci_upper": 8.2,
-        "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference",
+        "ci_lower": 7.0,
+        "ci_upper": 9.0,
+        "ci_components": [
+          {
+            "lower": 7.0,
+            "upper": 9.0,
+            "lower_closed": true,
+            "upper_closed": true
+          }
+        ],
+        "ci_level": 0.9916666666666667,
+        "ci_method": "Inversion of continuity- and tie-corrected asymptotic Mann-Whitney tests under a common shift",
         "pair": "1vs4",
         "p_adjusted": 1.3133814277127e-38,
         "significant": true
@@ -132,10 +156,18 @@
         "p": 0.00472322290845068,
         "effect_size_rank_biserial": 0.6757425742574257,
         "hodges_lehmann_shift": 4.0,
-        "median_difference_hodges_lehmann": 4.0,
-        "ci_lower": 3.0,
-        "ci_upper": 5.0,
-        "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference",
+        "ci_lower": 0.3999999999999986,
+        "ci_upper": 7.800000000000001,
+        "ci_components": [
+          {
+            "lower": 0.3999999999999986,
+            "upper": 7.800000000000001,
+            "lower_closed": true,
+            "upper_closed": false
+          }
+        ],
+        "ci_level": 0.9916666666666667,
+        "ci_method": "Inversion of continuity- and tie-corrected asymptotic Mann-Whitney tests under a common shift",
         "pair": "2vs3",
         "p_adjusted": 0.02833933745070408,
         "significant": true
@@ -148,10 +180,18 @@
         "p": 0.0003661874766806466,
         "effect_size_rank_biserial": 0.874031007751938,
         "hodges_lehmann_shift": 8.399999999999999,
-        "median_difference_hodges_lehmann": 8.399999999999999,
-        "ci_lower": 6.800000000000001,
-        "ci_upper": 10.0,
-        "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference",
+        "ci_lower": 3.0,
+        "ci_upper": 14.0,
+        "ci_components": [
+          {
+            "lower": 3.0,
+            "upper": 14.0,
+            "lower_closed": false,
+            "upper_closed": true
+          }
+        ],
+        "ci_level": 0.9916666666666667,
+        "ci_method": "Inversion of continuity- and tie-corrected asymptotic Mann-Whitney tests under a common shift",
         "pair": "2vs4",
         "p_adjusted": 0.0021971248600838795,
         "significant": true
@@ -164,15 +204,33 @@
         "p": 1.5761099979084878e-13,
         "effect_size_rank_biserial": 0.5484112364724845,
         "hodges_lehmann_shift": 4.0,
-        "median_difference_hodges_lehmann": 4.0,
-        "ci_lower": 4.0,
-        "ci_upper": 5.0,
-        "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference",
+        "ci_lower": 3.0,
+        "ci_upper": 6.0,
+        "ci_components": [
+          {
+            "lower": 3.0,
+            "upper": 6.0,
+            "lower_closed": true,
+            "upper_closed": false
+          }
+        ],
+        "ci_level": 0.9916666666666667,
+        "ci_method": "Inversion of continuity- and tie-corrected asymptotic Mann-Whitney tests under a common shift",
         "pair": "3vs4",
         "p_adjusted": 9.456659987450928e-13,
         "significant": true
       }
     ],
+    "levene_median_centered": {
+      "statistic": 39.206853184771916,
+      "p_value": 9.727797102668774e-24
+    },
+    "welch_anova": {
+      "F": 128.8658015801914,
+      "df_num": 3,
+      "df_den": 23.540106966001446,
+      "p_value": 9.581571970494784e-15
+    },
     "H": 316.06561407497014,
     "effect_size_epsilon_squared": 0.36744790384386167
   },
@@ -202,10 +260,18 @@
         "p": 0.3781731020159499,
         "effect_size_rank_biserial": -0.20928865373309813,
         "hodges_lehmann_shift": -88.75,
-        "median_difference_hodges_lehmann": -88.75,
-        "ci_lower": -193.0,
-        "ci_upper": 9.0,
-        "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference",
+        "ci_lower": -389.0,
+        "ci_upper": 225.0,
+        "ci_components": [
+          {
+            "lower": -389.0,
+            "upper": 225.0,
+            "lower_closed": true,
+            "upper_closed": false
+          }
+        ],
+        "ci_level": 0.9916666666666667,
+        "ci_method": "Inversion of continuity- and tie-corrected asymptotic Mann-Whitney tests under a common shift",
         "pair": "1vs2",
         "p_adjusted": 1.0,
         "significant": false
@@ -218,10 +284,18 @@
         "p": 0.05737962075122346,
         "effect_size_rank_biserial": 0.08980808159790099,
         "hodges_lehmann_shift": 56.0,
-        "median_difference_hodges_lehmann": 56.0,
-        "ci_lower": 27.0,
-        "ci_upper": 84.5,
-        "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference",
+        "ci_lower": -22.0,
+        "ci_upper": 133.0,
+        "ci_components": [
+          {
+            "lower": -22.0,
+            "upper": 133.0,
+            "lower_closed": false,
+            "upper_closed": false
+          }
+        ],
+        "ci_level": 0.9916666666666667,
+        "ci_method": "Inversion of continuity- and tie-corrected asymptotic Mann-Whitney tests under a common shift",
         "pair": "1vs3",
         "p_adjusted": 0.34427772450734073,
         "significant": false
@@ -234,10 +308,18 @@
         "p": 2.450259930900194e-10,
         "effect_size_rank_biserial": 0.41907166907166915,
         "hodges_lehmann_shift": 278.5,
-        "median_difference_hodges_lehmann": 278.5,
-        "ci_lower": 239.5,
-        "ci_upper": 318.5,
-        "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference",
+        "ci_lower": 171.5,
+        "ci_upper": 384.0,
+        "ci_components": [
+          {
+            "lower": 171.5,
+            "upper": 384.0,
+            "lower_closed": true,
+            "upper_closed": false
+          }
+        ],
+        "ci_level": 0.9916666666666667,
+        "ci_method": "Inversion of continuity- and tie-corrected asymptotic Mann-Whitney tests under a common shift",
         "pair": "1vs4",
         "p_adjusted": 1.4701559585401164e-09,
         "significant": true
@@ -250,10 +332,18 @@
         "p": 0.2498498358102028,
         "effect_size_rank_biserial": 0.27668308702791466,
         "hodges_lehmann_shift": 147.5,
-        "median_difference_hodges_lehmann": 147.5,
-        "ci_lower": 23.0,
-        "ci_upper": 269.0,
-        "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference",
+        "ci_lower": -250.5,
+        "ci_upper": 514.0,
+        "ci_components": [
+          {
+            "lower": -250.5,
+            "upper": 514.0,
+            "lower_closed": true,
+            "upper_closed": true
+          }
+        ],
+        "ci_level": 0.9916666666666667,
+        "ci_method": "Inversion of continuity- and tie-corrected asymptotic Mann-Whitney tests under a common shift",
         "pair": "2vs3",
         "p_adjusted": 1.0,
         "significant": false
@@ -266,10 +356,18 @@
         "p": 0.015166176685202737,
         "effect_size_rank_biserial": 0.5965909090909092,
         "hodges_lehmann_shift": 380.5,
-        "median_difference_hodges_lehmann": 380.5,
-        "ci_lower": 252.5,
-        "ci_upper": 499.0,
-        "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference",
+        "ci_lower": -51.0,
+        "ci_upper": 713.0,
+        "ci_components": [
+          {
+            "lower": -51.0,
+            "upper": 713.0,
+            "lower_closed": false,
+            "upper_closed": false
+          }
+        ],
+        "ci_level": 0.9916666666666667,
+        "ci_method": "Inversion of continuity- and tie-corrected asymptotic Mann-Whitney tests under a common shift",
         "pair": "2vs4",
         "p_adjusted": 0.09099706011121642,
         "significant": false
@@ -282,10 +380,18 @@
         "p": 3.4625452776960464e-05,
         "effect_size_rank_biserial": 0.3056986117330944,
         "hodges_lehmann_shift": 218.0,
-        "median_difference_hodges_lehmann": 218.0,
-        "ci_lower": 168.5,
-        "ci_upper": 266.0,
-        "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference",
+        "ci_lower": 85.0,
+        "ci_upper": 349.0,
+        "ci_components": [
+          {
+            "lower": 85.0,
+            "upper": 349.0,
+            "lower_closed": true,
+            "upper_closed": false
+          }
+        ],
+        "ci_level": 0.9916666666666667,
+        "ci_method": "Inversion of continuity- and tie-corrected asymptotic Mann-Whitney tests under a common shift",
         "pair": "3vs4",
         "p_adjusted": 0.00020775271666176277,
         "significant": true
@@ -294,6 +400,12 @@
     "levene_median_centered": {
       "statistic": 6.907992909841465,
       "p_value": 0.00013432880260222577
+    },
+    "welch_anova": {
+      "F": 9.991902694620698,
+      "df_num": 3,
+      "df_den": 24.583883992153957,
+      "p_value": 0.00017267953564441534
     },
     "H": 40.86752488122873,
     "effect_size_epsilon_squared": 0.04403200567584736
@@ -469,10 +581,18 @@
       "p": 2.1889690461878333e-39,
       "effect_size_rank_biserial": 0.8761069270876438,
       "hodges_lehmann_shift": 8.0,
-      "median_difference_hodges_lehmann": 8.0,
-      "ci_lower": 7.399999999999999,
-      "ci_upper": 8.2,
-      "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference"
+      "ci_lower": 7.0,
+      "ci_upper": 9.0,
+      "ci_components": [
+        {
+          "lower": 7.0,
+          "upper": 9.0,
+          "lower_closed": false,
+          "upper_closed": false
+        }
+      ],
+      "ci_level": 0.95,
+      "ci_method": "Inversion of continuity- and tie-corrected asymptotic Mann-Whitney tests under a common shift"
     },
     "normal_vs_dementia_volume": {
       "test": "Mann-Whitney U",
@@ -482,10 +602,18 @@
       "p": 2.450259930900194e-10,
       "effect_size_rank_biserial": 0.41907166907166915,
       "hodges_lehmann_shift": 278.5,
-      "median_difference_hodges_lehmann": 278.5,
-      "ci_lower": 239.5,
-      "ci_upper": 318.5,
-      "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference"
+      "ci_lower": 199.5,
+      "ci_upper": 356.5,
+      "ci_components": [
+        {
+          "lower": 199.5,
+          "upper": 356.5,
+          "lower_closed": false,
+          "upper_closed": true
+        }
+      ],
+      "ci_level": 0.95,
+      "ci_method": "Inversion of continuity- and tie-corrected asymptotic Mann-Whitney tests under a common shift"
     },
     "mci_vs_dementia_moca": {
       "test": "Mann-Whitney U",
@@ -495,10 +623,18 @@
       "p": 1.5761099979084878e-13,
       "effect_size_rank_biserial": 0.5484112364724845,
       "hodges_lehmann_shift": 4.0,
-      "median_difference_hodges_lehmann": 4.0,
-      "ci_lower": 4.0,
-      "ci_upper": 5.0,
-      "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference"
+      "ci_lower": 3.0,
+      "ci_upper": 5.600000000000001,
+      "ci_components": [
+        {
+          "lower": 3.0,
+          "upper": 5.600000000000001,
+          "lower_closed": false,
+          "upper_closed": true
+        }
+      ],
+      "ci_level": 0.95,
+      "ci_method": "Inversion of continuity- and tie-corrected asymptotic Mann-Whitney tests under a common shift"
     },
     "mci_vs_dementia_volume": {
       "test": "Mann-Whitney U",
@@ -508,10 +644,18 @@
       "p": 3.4625452776960464e-05,
       "effect_size_rank_biserial": 0.3056986117330944,
       "hodges_lehmann_shift": 218.0,
-      "median_difference_hodges_lehmann": 218.0,
-      "ci_lower": 168.5,
-      "ci_upper": 266.0,
-      "ci_method": "Approximate 95% Mann-Whitney inversion with tie-corrected normal variance; interval for pairwise shift, not necessarily median difference"
+      "ci_lower": 120.0,
+      "ci_upper": 315.5,
+      "ci_components": [
+        {
+          "lower": 120.0,
+          "upper": 315.5,
+          "lower_closed": true,
+          "upper_closed": true
+        }
+      ],
+      "ci_level": 0.95,
+      "ci_method": "Inversion of continuity- and tie-corrected asymptotic Mann-Whitney tests under a common shift"
     }
   },
   "stratified_analysis_sex": {
@@ -613,5 +757,250 @@
         "prevalence_difference": 0.06770833333333331
       }
     ]
+  },
+  "sampling_distribution_volume_mean_difference": {
+    "estimate": 246.24529020362365,
+    "n_first": 567,
+    "n_second": 88,
+    "theoretical_se": 45.43390551606878,
+    "df": 104.61998897339093,
+    "p_value": 3.848048760916375e-07,
+    "welch_ci": [
+      156.15443412216388,
+      336.33614628508343
+    ],
+    "bootstrap_ci": [
+      157.29533028699691,
+      333.75924973945814
+    ],
+    "empirical_se": 45.23933966208149,
+    "se_ratio": 0.9957176066689121,
+    "bootstrap_center": 247.04024347041846,
+    "bootstrap_skewness": -0.06424166674468008,
+    "resamples": 10000,
+    "seed": 42
+  },
+  "phase2_prevalence_difference": {
+    "estimate": 0.13501551255740185,
+    "method": "Newcombe hybrid score (Wilson), 95%, conditional on the observed cutpoint",
+    "ci": [
+      0.07210477643219398,
+      0.19643582295390596
+    ]
+  },
+  "sensitivity_fractional_moca": {
+    "fractional_n": 145,
+    "fractional_by_group": {
+      "1": 117,
+      "2": 2,
+      "3": 18,
+      "4": 8
+    },
+    "scenarios": {
+      "As supplied": {
+        "n": 856,
+        "group_ns": {
+          "1": 562,
+          "2": 6,
+          "3": 202,
+          "4": 86
+        },
+        "kruskal_p": 3.314516859052924e-68,
+        "welch": {
+          "F": 128.8658015801914,
+          "df_num": 3,
+          "df_den": 23.540106966001446,
+          "p_value": 9.581571970494784e-15
+        },
+        "normal_vs_dementia": {
+          "test": "Mann-Whitney U",
+          "n_first": 562,
+          "n_second": 86,
+          "U": 45338.0,
+          "p": 2.1889690461878333e-39,
+          "effect_size_rank_biserial": 0.8761069270876438,
+          "hodges_lehmann_shift": 8.0,
+          "ci_lower": 7.0,
+          "ci_upper": 9.0,
+          "ci_components": [
+            {
+              "lower": 7.0,
+              "upper": 9.0,
+              "lower_closed": false,
+              "upper_closed": false
+            }
+          ],
+          "ci_level": 0.95,
+          "ci_method": "Inversion of continuity- and tie-corrected asymptotic Mann-Whitney tests under a common shift"
+        },
+        "mci_vs_dementia": {
+          "test": "Mann-Whitney U",
+          "n_first": 202,
+          "n_second": 86,
+          "U": 13449.5,
+          "p": 1.5761099979084878e-13,
+          "effect_size_rank_biserial": 0.5484112364724845,
+          "hodges_lehmann_shift": 4.0,
+          "ci_lower": 3.0,
+          "ci_upper": 5.600000000000001,
+          "ci_components": [
+            {
+              "lower": 3.0,
+              "upper": 5.600000000000001,
+              "lower_closed": false,
+              "upper_closed": true
+            }
+          ],
+          "ci_level": 0.95,
+          "ci_method": "Inversion of continuity- and tie-corrected asymptotic Mann-Whitney tests under a common shift"
+        },
+        "moCA_volume": {
+          "variables": "MoCA vs volume",
+          "method": "Spearman",
+          "n": 856,
+          "rho": 0.22067143677844825,
+          "p_value": 6.688201407267784e-11,
+          "ci_lower": 0.15597037858873677,
+          "ci_upper": 0.2834869578238111,
+          "ci_method": "Approximate Fisher z interval; limited accuracy for small samples and ties"
+        }
+      },
+      "Rounded (half up)": {
+        "n": 856,
+        "group_ns": {
+          "1": 562,
+          "2": 6,
+          "3": 202,
+          "4": 86
+        },
+        "kruskal_p": 9.441730720115034e-69,
+        "welch": {
+          "F": 128.99175877962844,
+          "df_num": 3,
+          "df_den": 23.54627081532017,
+          "p_value": 9.423806276427213e-15
+        },
+        "normal_vs_dementia": {
+          "test": "Mann-Whitney U",
+          "n_first": 562,
+          "n_second": 86,
+          "U": 45487.0,
+          "p": 3.1904652604377346e-40,
+          "effect_size_rank_biserial": 0.8822726144169495,
+          "hodges_lehmann_shift": 8.0,
+          "ci_lower": 7.0,
+          "ci_upper": 9.0,
+          "ci_components": [
+            {
+              "lower": 7.0,
+              "upper": 9.0,
+              "lower_closed": false,
+              "upper_closed": false
+            }
+          ],
+          "ci_level": 0.95,
+          "ci_method": "Inversion of continuity- and tie-corrected asymptotic Mann-Whitney tests under a common shift"
+        },
+        "mci_vs_dementia": {
+          "test": "Mann-Whitney U",
+          "n_first": 202,
+          "n_second": 86,
+          "U": 13483.5,
+          "p": 1.0076725823638914e-13,
+          "effect_size_rank_biserial": 0.5523255813953489,
+          "hodges_lehmann_shift": 4.0,
+          "ci_lower": 3.0,
+          "ci_upper": 6.0,
+          "ci_components": [
+            {
+              "lower": 3.0,
+              "upper": 6.0,
+              "lower_closed": false,
+              "upper_closed": false
+            }
+          ],
+          "ci_level": 0.95,
+          "ci_method": "Inversion of continuity- and tie-corrected asymptotic Mann-Whitney tests under a common shift"
+        },
+        "moCA_volume": {
+          "variables": "MoCA vs volume",
+          "method": "Spearman",
+          "n": 856,
+          "rho": 0.22267917113585975,
+          "p_value": 4.445747182579341e-11,
+          "ci_lower": 0.15802982538387075,
+          "ci_upper": 0.28542759730598855,
+          "ci_method": "Approximate Fisher z interval; limited accuracy for small samples and ties"
+        }
+      },
+      "Integer scores only": {
+        "n": 711,
+        "group_ns": {
+          "1": 445,
+          "2": 4,
+          "3": 184,
+          "4": 78
+        },
+        "kruskal_p": 1.5899618542201478e-62,
+        "welch": {
+          "F": 126.09221210509818,
+          "df_num": 3,
+          "df_den": 14.426932757291016,
+          "p_value": 1.3978270552584098e-10
+        },
+        "normal_vs_dementia": {
+          "test": "Mann-Whitney U",
+          "n_first": 445,
+          "n_second": 78,
+          "U": 33296.5,
+          "p": 9.912520361449673e-39,
+          "effect_size_rank_biserial": 0.9185537309132814,
+          "hodges_lehmann_shift": 9.0,
+          "ci_lower": 8.0,
+          "ci_upper": 10.0,
+          "ci_components": [
+            {
+              "lower": 8.0,
+              "upper": 10.0,
+              "lower_closed": true,
+              "upper_closed": false
+            }
+          ],
+          "ci_level": 0.95,
+          "ci_method": "Inversion of continuity- and tie-corrected asymptotic Mann-Whitney tests under a common shift"
+        },
+        "mci_vs_dementia": {
+          "test": "Mann-Whitney U",
+          "n_first": 184,
+          "n_second": 78,
+          "U": 11733.5,
+          "p": 3.641157843570165e-16,
+          "effect_size_rank_biserial": 0.6351031215161651,
+          "hodges_lehmann_shift": 5.0,
+          "ci_lower": 4.0,
+          "ci_upper": 6.0,
+          "ci_components": [
+            {
+              "lower": 4.0,
+              "upper": 6.0,
+              "lower_closed": true,
+              "upper_closed": true
+            }
+          ],
+          "ci_level": 0.95,
+          "ci_method": "Inversion of continuity- and tie-corrected asymptotic Mann-Whitney tests under a common shift"
+        },
+        "moCA_volume": {
+          "variables": "MoCA vs volume",
+          "method": "Spearman",
+          "n": 711,
+          "rho": 0.24556596976683176,
+          "p_value": 3.173188457267129e-11,
+          "ci_lower": 0.17520235246727767,
+          "ci_upper": 0.31343371814643206,
+          "ci_method": "Approximate Fisher z interval; limited accuracy for small samples and ties"
+        }
+      }
+    }
   }
 }
