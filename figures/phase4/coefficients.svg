@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="495" height="260" preserveAspectRatio="xMinYMin meet" viewBox="0 0 495 260" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="495" height="260"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-260)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="500" height="260" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="182.91899999999998" y="241" style="font-family: Times-Roman; font-size: 14px;fill: rgb(9%,20%,26%); stroke:none;" transform="translate(0,482) scale(1,-1)">Volume slope by model</text>
+			<path d="M 113,40 L 113,221 Z" style="stroke: rgb(88%,90%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="100.668" y="28" style="font-family: Times-Roman; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,56) scale(1,-1)">-0.0896</text>
+			<path d="M 186.4,40 L 186.4,221 Z" style="stroke: rgb(88%,90%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="172.068" y="28" style="font-family: Times-Roman; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,56) scale(1,-1)">-0.00609</text>
+			<path d="M 259.8,40 L 259.8,221 Z" style="stroke: rgb(88%,90%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="248.8" y="28" style="font-family: Times-Roman; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,56) scale(1,-1)">0.0774</text>
+			<path d="M 333.2,40 L 333.2,221 Z" style="stroke: rgb(88%,90%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="324.2" y="28" style="font-family: Times-Roman; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,56) scale(1,-1)">0.161</text>
+			<path d="M 406.6,40 L 406.6,221 Z" style="stroke: rgb(88%,90%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="397.6" y="28" style="font-family: Times-Roman; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,56) scale(1,-1)">0.244</text>
+			<path d="M 480,40 L 480,221 Z" style="stroke: rgb(88%,90%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="470.99999999999994" y="28" style="font-family: Times-Roman; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,56) scale(1,-1)">0.328</text>
+			<path d="M 113,55.083333 L 480,55.083333 Z" style="stroke: rgb(88%,90%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="58.327999999999996" y="52.083333333333336" style="font-family: Times-Roman; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,104) scale(1,-1)">Simple volume</text>
+			<path d="M 113,105.361111 L 480,105.361111 Z" style="stroke: rgb(88%,90%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="21.992000000000004" y="102.36111111111111" style="font-family: Times-Roman; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,204) scale(1,-1)">Volume + age + education</text>
+			<path d="M 113,155.638889 L 480,155.638889 Z" style="stroke: rgb(88%,90%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="75.664" y="152.63888888888889" style="font-family: Times-Roman; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,305) scale(1,-1)">MRI only</text>
+			<path d="M 113,205.916667 L 480,205.916667 Z" style="stroke: rgb(88%,90%,91%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="67.376" y="202.91666666666666" style="font-family: Times-Roman; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,405) scale(1,-1)">UDS + MRI</text>
+			<text x="223.61" y="10" style="font-family: Times-Roman; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,20) scale(1,-1)">MoCA points per +100 mm³</text>
+			<path d="M 305.921165,55.083333 L 463.318182,55.083333 Z" style="stroke: rgb(9%,39%,50%); stroke-linecap: butt; stroke-width: 1.6;"/>
+			<circle cx="384.6196734729688" cy="55.083333333333336" r="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,39%,50%); fill-rule: evenodd;"/>
+			<path d="M 250.966322,105.361111 L 396.435301,105.361111 Z" style="stroke: rgb(9%,39%,50%); stroke-linecap: butt; stroke-width: 1.6;"/>
+			<circle cx="323.70081159603893" cy="105.36111111111111" r="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,39%,50%); fill-rule: evenodd;"/>
+			<path d="M 160.135857,155.638889 L 326.93993,155.638889 Z" style="stroke: rgb(9%,39%,50%); stroke-linecap: butt; stroke-width: 1.6;"/>
+			<circle cx="243.5378932131298" cy="155.63888888888889" r="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,39%,50%); fill-rule: evenodd;"/>
+			<path d="M 129.681818,205.916667 L 291.583644,205.916667 Z" style="stroke: rgb(9%,39%,50%); stroke-linecap: butt; stroke-width: 1.6;"/>
+			<circle cx="210.63273096094198" cy="205.91666666666666" r="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,39%,50%); fill-rule: evenodd;"/>
+		</g>
+	</g>
+</svg>

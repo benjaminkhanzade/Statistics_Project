@@ -77,6 +77,25 @@ The commands do not modify source data. Paths are resolved relative to the repos
 
 ## Data and scope
 
+| Phase | Analysis | Regenerate after installing requirements |
+| --- | --- | --- |
+| 1 | Descriptive analysis | `python src/phase1_analysis.py` and `python src/build_phase1_report.py` |
+| 2 | Probability | `python src/phase2_analysis.py` |
+| 3 | Statistical inference | `python src/phase3_analysis.py` |
+| 4 | MoCA regression and morphology geometry | `python src/phase4_analysis.py` |
+| 5 | Planned | — |
+
+To regenerate Phase 4 from the repository root:
+
+```bash
+python -m pip install -r requirements.txt
+python src/phase4_analysis.py
+```
+
+Phase 4 writes [the PDF report](reports/phase4.pdf), [results JSON](reports/phase4/phase4_results.json),
+and [SVG and PDF figures](figures/phase4/). The results include a participant-level influence audit;
+keep it with the local study files. The script reads only the supplied CSVs and uses seed 42.
+
 The two participant-level CSV files each contain 1,237 rows and 1,237 unique IDs, linked one-to-one by `NACCID`. The 62×62 adjacency matrix has no participant ID and is not used in participant-level Phase 1 analyses. Visit IDs and dates, scan dates, collection period, and the subset-specific data guide were not supplied.
 
 The analytic sample includes 864 linked participants aged 65 or older. Phase 1 includes descriptive summaries, missingness, skewness, a scatterplot with an unadjusted linear trend, and a Pearson correlation heatmap. The age- and education-adjusted models are reserved for a later phase. The clinical/research subset is not a probability sample of the general population.
