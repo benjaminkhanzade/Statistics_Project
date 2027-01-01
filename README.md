@@ -1,109 +1,56 @@
 # Statistics Project: NACC UDS + MRI
 
-Python 3.11 or higher required. SciPy 1.11.4 supports Python 3.11 and 3.12; use one of these versions with the pinned requirements.
+This Path C course project asks how MoCA scores relate to bilateral entorhinal
+volume and thickness among adults aged 65 or older in the supplied NACC subset.
+See the [project card](PROJECT_CARD.md) for the question and variable definitions,
+the [data guide](data/README.md) for provenance, and the
+[course checklist](COURSE_CHECKLIST.md) for evidence against the handout.
 
-This repository contains an individual, five-phase statistics project using a prepared multimodal NACC subset. Phase 1 now focuses on the relationship between MoCA (`MOCATOTS`) and entorhinal volume and thickness among older adults (age 65+). The question, unit of analysis, sample rule, and limitations are documented in the [project card](PROJECT_CARD.md).
+| Phase | Report | Notebook | Results and figures | Submission ZIP |
+| --- | --- | --- | --- | --- |
+| 1 · Description | [PDF](reports/phase1.pdf) | [Notebook](notebooks/phase1_descriptive_analysis.ipynb) | [Results](reports/phase1/) · [Figures](figures/phase1/) | [ZIP](reports/phase1/phase1_submission.zip) |
+| 2 · Probability | [PDF](reports/phase2.pdf) | [Notebook](notebooks/phase2_probability_analysis.ipynb) | [Results](reports/phase2/) · [Figures](figures/phase2/) | [ZIP](reports/phase2/phase2_submission.zip) |
+| 3 · Inference | [PDF](reports/phase3.pdf) | [Notebook](notebooks/phase3_descriptive_analysis.ipynb) | [Results](reports/phase3/) · [Figures](figures/phase3/) | [ZIP](reports/phase3/phase3_submission.zip) |
+| 4 · Regression and geometry | [PDF](reports/phase4.pdf) | [Notebook](notebooks/phase4_regression_geometry.ipynb) | [Results](reports/phase4/) · [Figures](figures/phase4/) | [ZIP](reports/phase4/phase4_submission.zip) |
 
-## Phase 1 files
+The [combined submission ZIP](reports/phases_1_to_4_submission.zip) contains the
+four reports, scripts, notebooks, guides, figures and results. Phase 5 is outside
+this revision.
 
-- English report: `reports/phase1.pdf` and `reports/phase1/report_phase1.pdf`
-- Reproducible analysis: `src/phase1_analysis.py` (Python standard library)
-- PDF builder: `src/build_phase1_report.py` (ReportLab)
-- Analysis notebook: `notebooks/phase1_descriptive_analysis.ipynb`
-- Machine-readable results and four CSV tables: `reports/phase1/`
-- Eleven standalone SVG figures: `figures/phase1/`
-- Submission bundle, excluding participant-level source CSVs: `reports/phase1/phase1_submission.zip`
-- Data provenance and processing notes: [data/README.md](data/README.md)
+## Reproduce
 
-## Phase 2 probability analysis
-
-- Reproducible analysis and focused data-integrity assertions: `src/phase2_analysis.py`
-- Companion analysis notebook: `notebooks/phase2_probability_analysis.ipynb`
-- English LaTeX report source: `reports/phase2.tex`
-- Generated report PDF: `reports/phase2.pdf`
-- Machine-readable results and audit tables: `reports/phase2/`
-- Vector plots (PDF and SVG): `figures/phase2/`
-
-## Phase 3 inference
-
-- Run `python3 src/phase3_analysis.py` after installing the requirements.
-- The script writes aggregate results and the report to `reports/phase3/` and vector figures to `figures/phase3/`.
-- Rank-based post-hoc p-values use Bonferroni correction; confidence intervals for the Hodges–Lehmann shift are approximate and unadjusted. Spearman intervals use a Fisher transformation and can be inaccurate for small groups and ties. The bootstrap uses 10,000 resamples and a fixed seed.
-- Phase 1 uses sample variance (n−1); Phase 2 also reports empirical distribution variance (n), which describes the observed distribution rather than estimating a population variance.
-
-From the repository root, install the Python report dependencies and run:
+Use Python 3.11 or 3.12. From the repository root, with the supplied CSVs in
+`data/`:
 
 ```bash
-python3 -m pip install -r requirements.txt
-python3 src/phase2_analysis.py
-```
-
-The script reads the two supplied CSVs, rebuilds all Phase 2 tables and plots,
-and writes the PDF report using ReportLab. To compile the LaTeX source when a
-TeX distribution is installed, run from the repository root:
-
-```bash
-pdflatex -interaction=nonstopmode -halt-on-error -output-directory=reports reports/phase2.tex
-pdflatex -interaction=nonstopmode -halt-on-error -output-directory=reports reports/phase2.tex
-```
-
-The TeX source requires the standard `geometry`, `booktabs`, `graphicx`,
-`amsmath`, `hyperref`, `caption`, and `float` packages. This environment did
-not have a TeX engine installed, so `reports/phase2.pdf` was generated from
-the same analysis outputs with ReportLab; the `.tex` source is included for
-reproduction with pdfLaTeX. Python PDF rendering uses `pypdfium2`.
-
-Phase 2 uses one supplied record per unique `NACCID` after checking uniqueness.
-The supplied files lack visit identifiers/dates and MRI scan dates, so the
-record cannot be confirmed as baseline and UDS/MRI contemporaneity cannot be
-established. The UDS file is processed/imputed, but its imputation procedure
-and original missingness mask are unavailable. The empirical probabilities
-describe only the age-65+ linked clinical/research subset, not older adults
-generally. The participant-free adjacency matrix is not used for probabilities.
-
-Run the analysis from the repository root:
-
-```bash
-python3 src/phase1_analysis.py
-```
-
-Build the English PDF with the project’s Python environment:
-
-```bash
-python3 src/build_phase1_report.py
-```
-
-The commands do not modify source data. Paths are resolved relative to the repository root.
-
-## Data and scope
-
-| Phase | Analysis | Regenerate after installing requirements |
-| --- | --- | --- |
-| 1 | [Descriptive analysis](reports/phase1.pdf) | `python src/phase1_analysis.py` and `python src/build_phase1_report.py` |
-| 2 | [Probability](reports/phase2.pdf) | `python src/phase2_analysis.py` |
-| 3 | [Statistical inference](reports/phase3.pdf) | `python src/phase3_analysis.py` |
-| 4 | [MoCA regression and morphology geometry](reports/phase4.pdf) | `python src/phase4_analysis.py` |
-| 5 | Planned | — |
-
-To regenerate Phase 4 from the repository root:
-
-```bash
+python -m venv .venv
+source .venv/bin/activate
 python -m pip install -r requirements.txt
+python src/phase1_analysis.py
+python src/build_phase1_report.py
+python src/phase2_analysis.py
+python src/phase3_analysis.py
 python src/phase4_analysis.py
+python src/build_course_archive.py
 ```
 
-Phase 4 writes [the PDF report](reports/phase4.pdf), [results JSON](reports/phase4/phase4_results.json),
-and [SVG and PDF figures](figures/phase4/). The results include a participant-level influence audit;
-keep it with the local study files. The script reads only the supplied CSVs and uses seed 42.
-Open the [Phase 4 notebook](notebooks/phase4_regression_geometry.ipynb) in Jupyter
-using a kernel with the installed project dependencies. **Run All** regenerates the analysis,
-then displays selected tables and all Phase 4 figures. The report separates the course
-requirements from the optional geometry and includes their crosswalk.
+The analysis scripts read the local extracts without modifying them. The PDFs
+above are built with ReportLab. The optional [Phase 2 LaTeX source](reports/phase2.tex)
+can also be compiled by running `pdflatex phase2.tex` twice from `reports/`.
+For notebooks, select a Jupyter kernel with the project dependencies. **Run All**
+in the Phase 4 notebook rebuilds the outputs using the same Python analysis and
+then displays its tables and figures.
 
-The [course checklist](COURSE_CHECKLIST.md) maps the Path C requirements to evidence
-across the four reports. Build a local coursework archive with
-`python src/build_course_archive.py` after regenerating the reports.
+## Cohort and interpretation
 
-The two participant-level CSV files each contain 1,237 rows and 1,237 unique IDs, linked one-to-one by `NACCID`. The 62×62 adjacency matrix has no participant ID and is not used in participant-level Phase 1 analyses. Visit IDs and dates, scan dates, collection period, and the subset-specific data guide were not supplied.
+Both participant files contain 1,237 unique IDs and link one-to-one by `NACCID`.
+Of these, 864 are at least 65 years old. Phase-specific denominators depend on
+the measurements used: Phase 2 has 856 valid MoCA–volume pairs; Phase 4 uses
+855 complete records for model comparisons and 854 for the regional geometry.
+The 62-node adjacency file describes regions, not participants.
 
-The analytic sample includes 864 linked participants aged 65 or older. Phase 1 includes descriptive summaries, missingness, skewness, a scatterplot with an unadjusted linear trend, and a Pearson correlation heatmap. The age- and education-adjusted models are reserved for a later phase. The clinical/research subset is not a probability sample of the general population.
+Visit identifiers and dates, MRI scan dates, and the original missingness mask
+are not supplied. The analyses cannot establish a baseline visit, UDS–MRI timing,
+original missingness, causation, or representativeness of older adults in general.
+The ZIPs exclude the raw CSVs and omit the identifiers in the Phase 4 influence
+audit. Keep the unredacted Phase 4 results with the local study files.

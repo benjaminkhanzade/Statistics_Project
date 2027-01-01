@@ -481,7 +481,7 @@ def build_pdf(r):
     from reportlab.lib.pagesizes import letter
     from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
     from reportlab.lib.units import inch
-    from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak, Image
+    from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, KeepTogether, Image
     from reportlab.graphics import renderPDF
     from reportlab.graphics.shapes import Drawing, String, Rect, Line, Circle
     from reportlab.graphics import renderPDF
@@ -574,7 +574,10 @@ def build_pdf(r):
         page.render(scale=1.5).to_pil().save(str(pdfpath.with_suffix(".png")))
     styles=getSampleStyleSheet();styles.add(ParagraphStyle(name="Small",parent=styles["BodyText"],fontSize=8.4,leading=11));story=[]
     def P(t,style="BodyText"):story.append(Paragraph(t,styles[style]));story.append(Spacer(1,7))
-    def section(t):P(f"<b>{t}</b>","Heading2")
+    def section(t):
+        heading = Paragraph(t, styles["Heading2"])
+        heading.keepWithNext = 1
+        story.append(heading)
     def table(data,widths=None):
         t=Table(data,colWidths=widths,repeatRows=1);t.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),colors.HexColor("#18324b")),("TEXTCOLOR",(0,0),(-1,0),colors.white),("FONTNAME",(0,0),(-1,0),"Helvetica-Bold"),("FONTSIZE",(0,0),(-1,-1),8),("GRID",(0,0),(-1,-1),.35,colors.HexColor("#ccd5de")),("ROWBACKGROUNDS",(0,1),(-1,-1),[colors.white,colors.HexColor("#f3f6f8")]),("VALIGN",(0,0),(-1,-1),"MIDDLE"),("TOPPADDING",(0,0),(-1,-1),5),("BOTTOMPADDING",(0,0),(-1,-1),5)]));story.append(t);story.append(Spacer(1,10))
     bv=r["bayes_verification"];co=r["correlation"];nm=r["normality"];bi=r["binomial"];ev=r["events"]
@@ -584,7 +587,8 @@ def build_pdf(r):
     def fig(name,w,cap):
         from reportlab.lib.utils import ImageReader
         iw,ih=ImageReader(str(FIG/(name+".png"))).getSize()
-        story.append(Image(str(FIG/(name+".png")),width=w,height=w*ih/iw));P(f"<i>{cap}</i>","Small")
+        story.append(KeepTogether([Image(str(FIG/(name+".png")), width=w, height=w*ih/iw),
+                                   Paragraph(f"<i>{cap}</i>", styles["Small"]), Spacer(1, 8)]))
     P("Phase 2: Probability Analysis of MoCA and Entorhinal Volume","Title")
     section("1. Introduction and biomedical context")
     P("Among linked participants aged 65 or older, how do empirical probabilities of MCI or dementia vary across entorhinal volume groups, and how are MoCA and volume distributed and associated? The analysis compares P(A) and P(A|B), checks selected distributions, and estimates covariance.")
@@ -598,7 +602,6 @@ def build_pdf(r):
            ["Total",str(n11+n10),str(n01+n00),str(n),f"{100*pA:.2f}",f"{100*(1-pA):.2f}"]])
     P(f"P(A) = {n11+n10}/{n} = {pA:.4f}; P(A^c) = {n01+n00}/{n} = {1-pA:.4f}; P(B) = {c['marginal_B']}/{n} = {pB:.4f}; P(B^c) = {c['marginal_not_B']}/{n} = {1-pB:.4f}; P(A∩B) = {n11}/{n} = {p['P_A_and_B']['value']:.4f}. P(A)P(B) = {p['P_A_times_P_B']:.4f} differs from P(A∩B), so A and B are not independent in this subset (a frequency comparison, not a formal test).")
     fig("group_probabilities",360,"Figure 1. Empirical probability of MCI or dementia by volume group.")
-    story.append(PageBreak())
     section("3. Bayes' theorem")
     P("P(A|B) = P(B|A)·P(A) / [P(B|A)·P(A) + P(B|A^c)·P(A^c)]")
     P(f"P(B|A) = {n11}/{n11+n10} = {bv['P_B_given_A']:.4f}; P(B|A^c) = {n01}/{n01+n00} = {bv['P_B_given_not_A']:.4f}. Total probability: P(B) = ({bv['P_B_given_A']:.4f})({pA:.4f}) + ({bv['P_B_given_not_A']:.4f})({1-pA:.4f}) = {bv['P_B_derived']:.4f}. Then P(A|B) = ({bv['P_B_given_A']:.4f})({pA:.4f}) / {bv['P_B_derived']:.4f} = {bv['P_A_given_B_bayes']:.4f}.")
@@ -607,7 +610,6 @@ def build_pdf(r):
     section("4. Binomial distribution")
     P(f"For m={bi['n']} independent draws with p=P(A)={pA:.4f}: P(Y=k) = C(m,k) p^k (1-p)^(m-k), E[Y] = mp = {bi['expected']:.3f}, Var(Y) = mp(1-p) = {bi['variance']:.3f}. The model requires fixed m, independent trials, constant p, and two outcomes. Drawing distinct participants from this finite cohort is sampling without replacement, so independence does not hold exactly (the exact model is hypergeometric). The 10% rule says the binomial approximates well when the sample is under 10% of the population; here m/n = {100*bi['n']/n:.1f}%, which satisfies it, whereas using all {n} participants would not.")
     fig("binomial_pmf",340,f"Figure 3. Binomial({bi['n']}, {pA:.3f}) probability mass function.")
-    story.append(PageBreak())
     section("5. Normal distribution and the central limit theorem")
     table([["Variable","n","Skewness","Excess kurtosis","Shapiro W","Shapiro p"],
            ["MoCA (points)",str(nm["moca_n"]),f"{nm['moca_skewness']:.3f}",f"{nm['moca_kurtosis']:.3f}",f"{nm['moca_shapiro_W']:.3f}",sci(nm["moca_shapiro_p"])],
@@ -618,7 +620,8 @@ def build_pdf(r):
     fig("volume_histogram",300,"Figure 6. Bilateral volume histogram with fitted normal density.")
     fig("volume_qq",300,"Figure 7. Normal Q-Q plot of bilateral volume; the upper tail is heavier than normal.")
     section("6. Covariance and correlation")
-    P("Sample covariance: σ̂_XY = (1/(n-1)) Σ (x_i − x̄)(y_i − ȳ). Pearson correlation: r = σ̂_XY / (σ̂_X σ̂_Y).")
+    P("Sample covariance is the sum of products of centered scores and centered volumes divided by n − 1. "
+      "Pearson r divides that covariance by the product of the two sample standard deviations.")
     P(f"Among {co['n']} valid pairs, sample covariance is {co['covariance']:.2f} points·mm³; Pearson r = {co['pearson_r']:.4f} and Spearman rho = {co['spearman_r']:.4f}. The association is positive, with r² = {co['pearson_r']**2:.3f}. Age, education, and other factors may affect both measures. Display jitter helps show tied scores; neither scores nor summary calculations are changed.")
     fig("moca_volume_scatter_regression",400,"Figure 8. MoCA versus bilateral volume colored by NACCUDSD, with linear regression and 95% confidence band.")
     section("7. Limitations")
@@ -627,7 +630,13 @@ def build_pdf(r):
     P("Pearson correlation measures linear association and is sensitive to outliers and nonlinearity. MoCA is bounded and left skewed, so Spearman is reported as a rank based check.")
     P("MoCA is a screening instrument, not a definitive diagnosis. A is the dataset's NACCUDSD code, and all probabilities describe this supplied clinical/research subset.")
     P("Reproduce with python src/phase2_analysis.py. This PDF was generated with ReportLab because no TeX engine was available; reports/phase2.tex is the LaTeX source and was not compiled here.","Small")
-    SimpleDocTemplate(str(ROOT/"reports"/"phase2.pdf"),pagesize=letter,rightMargin=.65*inch,leftMargin=.65*inch,topMargin=.6*inch,bottomMargin=.6*inch,title="Phase 2 Probability Analysis").build(story)
+    def footer(canvas, doc):
+        canvas.setFillColor(colors.HexColor("#18324b"))
+        canvas.setFont("Helvetica", 8)
+        canvas.drawString(.65*inch, 24, "NACC • Phase 2 / Statistics Project")
+        canvas.drawRightString(letter[0]-.65*inch, 24, str(doc.page))
+
+    SimpleDocTemplate(str(ROOT/"reports"/"phase2.pdf"),pagesize=letter,rightMargin=.65*inch,leftMargin=.65*inch,topMargin=.6*inch,bottomMargin=.6*inch,title="Phase 2 Probability Analysis").build(story, onFirstPage=footer, onLaterPages=footer)
 
 
 _last_valid_rows=[]
