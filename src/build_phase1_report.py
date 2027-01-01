@@ -158,11 +158,13 @@ story = [
     Paragraph("Phase 1: MoCA and Entorhinal MRI Measures", title),
     Paragraph("NACC UDS + structural MRI | Analytic sample: age 65 and older", subtitle),
     Paragraph("Statistical question", h1),
+    Paragraph("Source: prepared course extracts from the National Alzheimer's Coordinating Center Uniform Data Set and structural MRI measures. UDS describes clinical/research assessments; MRI provides regional measurements. The collection period, local receipt date and extraction rule were not supplied. See data/README.md for source-file definitions.", body),
     Paragraph("Among adults aged 65 or older, what descriptive linear relationships are observed between MoCA score (MOCATOTS) and entorhinal cortical volume and thickness? Age (NACCAGE) and years of education (EDUC) are planned adjustment variables for the later modeling phase.", body),
     table(["Sample step", "Participants / records"], [
         ["UDS rows / unique participants", f"{link['UDS_rows']:,} / {link['unique_UDS_NACCID']:,}"],
         ["MRI rows / unique participants", f"{link['MRI_rows']:,} / {link['unique_MRI_NACCID']:,}"],
         ["IDs linked across both files", f"{link['common_participants']:,}"],
+        ["Unmatched IDs (UDS / MRI)", f"{link['unmatched_UDS']} / {link['unmatched_MRI']}"],
         ["Age 65+ analytic sample", f"{link['analytic_participants_age_65_plus']:,}"],
         ["Complete cases across core variables", f"{link['participants_with_both_MRI_and_UDS_valid_main_variables']:,}"],
     ], [105 * mm, 58 * mm]),
@@ -189,6 +191,7 @@ miss = [[r["variable"], fmt(r["n_valid"], 0), fmt(r["n_unavailable"], 0), f"{r['
         for r in data["missingness"]]
 story += [table(["Variable", "Valid n", "Missing/invalid n", "Percent"], miss,
                 [72 * mm, 28 * mm, 38 * mm, 25 * mm]),
+          Paragraph(f"Among the age-eligible linked records, {link['participants_with_MRI_entorhinal_thickness']} have valid bilateral thickness and {link['participants_without_valid_MRI_entorhinal_thickness']} do not. There is no observed with/without MRI comparison group in this prelinked extract. This audit cannot rule out selection before the extracts were prepared.", body),
           Paragraph("Phase 1 figures", h1),
           table(["Figure", "File"], [
               ["MOCATOTS distribution", "figures/phase1/02_moca_distribution.svg"],

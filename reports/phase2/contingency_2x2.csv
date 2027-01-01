@@ -1,5 +1,4 @@
-A,B,count,denominator
-yes,yes,175,864
-yes,no,116,864
-no,yes,258,864
-no,no,315,864
+group,impaired,normal,total,impaired_pct,normal_pct
+low_volume,175,258,433,40.42,59.58
+high_volume,116,315,431,26.91,73.09
+total,291,573,864,33.68,66.32

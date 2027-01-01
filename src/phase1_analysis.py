@@ -196,11 +196,15 @@ def main():
         old.unlink()
     uds=load_csv(DATA/"udslong_imputed.csv"); mri=load_csv(DATA/"mriscanclean.csv")
     ids_u=[r["NACCID"] for r in uds]; ids_m=[r["NACCID"] for r in mri]
+    if any(len(ids) != len(set(ids)) or not all(ids) for ids in (ids_u, ids_m)):
+        raise ValueError("Expected one supplied row per nonblank NACCID")
     map_u={r["NACCID"]:r for r in uds}; map_m={r["NACCID"]:r for r in mri}
     common=sorted(set(map_u)&set(map_m)); unmatched_u=sorted(set(map_u)-set(map_m)); unmatched_m=sorted(set(map_m)-set(map_u))
     records=[]
     for pid in common:
         u,m=map_u[pid],map_m[pid]
+        if numeric(u.get("NACCUDSD")) != numeric(m.get("NACCUDSD")):
+            raise ValueError("Cognitive status disagrees across linked records")
         r={**u, **{k:v for k,v in m.items() if k!="NACCID"}, "NACCID":pid}
         for k,v in list(r.items()):
             if k!="NACCID": r[k]=numeric(v)
@@ -258,7 +262,7 @@ def main():
         for v in raw:
             if name=="EDUC": valid.append(v is not None and v!=99)
             elif name=="MOCATOTS": valid.append(v is not None and 0<=v<=30)
-            elif "ENTORHINAL_GVOL" in name: valid.append(v is not None and v>0)
+            elif name.endswith(("_GVOL", "_AVGTH")): valid.append(v is not None and v>0)
             else: valid.append(v is not None)
         missingness.append({"variable":name,"n_valid":sum(valid),"n_unavailable":len(valid)-sum(valid),
                             "percent_unavailable":100*(len(valid)-sum(valid))/len(valid)})
@@ -303,7 +307,7 @@ def main():
     chart_scatter(paired,"MoCA score and bilateral entorhinal volume",FIG/"08_moca_entorhinal_volume_scatter.svg","MOCATOTS score","Bilateral entorhinal volume (mm³)")
     paired_th=[(x,y) for x,y in zip(moca,ent) if x is not None and y is not None]
     chart_scatter(paired_th,"MoCA score and bilateral entorhinal thickness",FIG/"09_moca_entorhinal_thickness_scatter.svg","MOCATOTS score","Bilateral entorhinal thickness (mm)")
-    # Pearson correlation heatmap on complete cases for the main continuous variables.
+    # Pearson correlation heatmap on valid pairs for each variable pair.
     corr_names=["MOCATOTS","NACCAGE","EDUC","ENTORHINAL_BILATERAL_AVGTH","ENTORHINAL_BILATERAL_GVOL"]
     corr_data={"MOCATOTS":moca,"NACCAGE":age,"EDUC":educ,"ENTORHINAL_BILATERAL_AVGTH":ent,"ENTORHINAL_BILATERAL_GVOL":ent_vol}
     def corr(a,b):

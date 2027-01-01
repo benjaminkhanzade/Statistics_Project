@@ -4,6 +4,7 @@ import itertools
 import json
 import math
 import random
+import shutil
 import statistics
 import sys
 from pathlib import Path
@@ -29,7 +30,7 @@ SEED = 42
 RESAMPLES = 10000
 
 
-def load_records():
+def load_records(include_audit=False):
     uds = read_csv(ROOT / 'data' / 'udslong_imputed.csv')
     mri = read_csv(ROOT / 'data' / 'mriscanclean.csv')
     assert len({row['NACCID'] for row in uds}) == len(uds)
@@ -48,7 +49,10 @@ def load_records():
         records.append({'age': age, 'moca': moca if moca is not None and 0 <= moca <= 30 else None,
                         'volume': (left + right) / 2 if left and right and left > 0 and right > 0 else None,
                         'group': int(float(row['NACCUDSD'])), 'sex': int(float(row['SEX']))})
-    return records
+    audit = dict(uds=len(uds), mri=len(mri), linked=len({row['NACCID'] for row in uds} & scans.keys()),
+                 age_eligible=len(records), invalid_moca=sum(row['moca'] is None for row in records),
+                 invalid_volume=sum(row['volume'] is None for row in records))
+    return (records, audit) if include_audit else records
 
 
 def bootstrap_interval(values, statistic, generator):
@@ -386,6 +390,11 @@ def build_report(result):
             for part in item['ci_components'])
     paragraph('Phase 3: Hypothesis Testing and Confidence Intervals', 'Title')
     paragraph('Study Design &amp; Methods', 'Heading2')
+    audit = result['cohort_audit']
+    paragraph(f"UDS contains {audit['uds']} rows and MRI contains {audit['mri']}; {audit['linked']} IDs link. "
+              f"Of {audit['age_eligible']} eligible participants, {audit['invalid_moca']} have invalid MoCA and "
+              f"{audit['invalid_volume']} have invalid bilateral volume. Each file supplies one record per ID. "
+              "No visit or scan dates are available to verify baseline or timing. Resampling is at participant level.")
     paragraph(f"The linked cohort contains {result['design']['n']} participants aged 65 or older. Bilateral volume is the mean of positive left and right values. MoCA scores outside 0–30 are excluded. Tests are two-sided, alpha=0.05. Python {sys.version.split()[0]}, SciPy {scipy.__version__}, ReportLab {reportlab.Version}. Bootstrap percentile intervals use {RESAMPLES:,} resamples and seed {SEED}.")
     paragraph('Normality Assessment', 'Heading2')
     for name, item in result['normality_assessment']['overall'].items():
@@ -462,7 +471,7 @@ def build_report(result):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True); FIG.mkdir(parents=True, exist_ok=True)
-    records = load_records(); generator = random.Random(SEED)
+    records, audit = load_records(include_audit=True); generator = random.Random(SEED)
     groups = {variable: {code: [row[variable] for row in records if row['group'] == code and row[variable] is not None] for code in STATUS} for variable in ('moca','volume')}
     overall = {name: shapiro([row[key] for row in records if row[key] is not None]) for name,key in [('MOCATOTS','moca'),('Volume','volume')]}
     normality = {str(code): shapiro(groups['volume'][code]) for code in STATUS}
@@ -489,12 +498,13 @@ def main():
     chart_box([(STATUS[code],groups['moca'][code]) for code in STATUS],'MOCATOTS by cognitive status',FIG/'moca_by_group_boxplot.svg','MOCATOTS score')
     chart_box([(STATUS[code],groups['volume'][code]) for code in STATUS],'Entorhinal volume by cognitive status',FIG/'volume_by_group_boxplot.svg','Bilateral mean volume (mm3)')
     scatter(records,FIG/'moca_volume_scatter_by_group.svg')
-    result.update(sampling_distribution_volume_mean_difference=sampling,
+    result.update(cohort_audit=audit, sampling_distribution_volume_mean_difference=sampling,
                   phase2_prevalence_difference=prevalence_difference(sensitivity['contrasts'][1]),
                   sensitivity_fractional_moca=moca_sensitivity(records))
     sampling_figure(sampling, estimates, FIG/'volume_mean_difference_sampling.svg')
     (OUT/'phase3_results.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n',encoding='utf-8')
     build_report(result)
+    shutil.copyfile(OUT/'report_phase3.pdf', ROOT/'reports'/'phase3.pdf')
     print(f"Phase 3: {len(records)} participants; results in {OUT}")
 
 

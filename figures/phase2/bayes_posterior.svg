@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="640" height="380" preserveAspectRatio="xMinYMin meet" viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="640" height="380"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-380)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="193.96999999999997" y="355" style="font-family: Times-Roman; font-size: 15px;fill: rgb(9%,19%,29%); stroke:none;" transform="translate(0,710) scale(1,-1)">Empirical probability of MCI or dementia</text>
+			<text x="273.615" y="19" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,38) scale(1,-1)">Bilateral volume group</text>
+			<text x="-16.97" y="194" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,388) scale(1,-1)">Probability (%)</text>
+			<path d="M 72,60 L 617,60 Z" style="stroke: rgb(85%,90%,92%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="61.0" y="57.0" style="font-family: Times-Roman; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,114) scale(1,-1)">0</text>
+			<path d="M 72,110.381127 L 617,110.381127 Z" style="stroke: rgb(85%,90%,92%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="57.0" y="107.38112688960146" style="font-family: Times-Roman; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,214) scale(1,-1)">10</text>
+			<path d="M 72,160.762254 L 617,160.762254 Z" style="stroke: rgb(85%,90%,92%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="57.0" y="157.76225377920292" style="font-family: Times-Roman; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,315) scale(1,-1)">20</text>
+			<path d="M 72,211.143381 L 617,211.143381 Z" style="stroke: rgb(85%,90%,92%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="57.0" y="208.14338066880438" style="font-family: Times-Roman; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,416) scale(1,-1)">30</text>
+			<path d="M 72,261.524508 L 617,261.524508 Z" style="stroke: rgb(85%,90%,92%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="57.0" y="258.52450755840584" style="font-family: Times-Roman; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,517) scale(1,-1)">40</text>
+			<rect x="176" y="60" width="104" height="203.61887311039857" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(81%,28%,35%); fill-rule: evenodd;"/>
+			<text x="215.085" y="270.61887311039857" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,541) scale(1,-1)">40.4%</text>
+			<text x="192.13049999999998" y="43" style="font-family: Times-Roman; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,86) scale(1,-1)">At or below median</text>
+			<rect x="401" y="60" width="104" height="135.5965364082081" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(16%,61%,56%); fill-rule: evenodd;"/>
+			<text x="440.085" y="202.5965364082081" style="font-family: Times-Roman; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,405) scale(1,-1)">26.9%</text>
+			<text x="426.63" y="43" style="font-family: Times-Roman; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,86) scale(1,-1)">Above median</text>
+			<path d="M 72,229.686434 L 617,229.686434 Z" style="stroke: rgb(9%,19%,29%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 4, 3;"/>
+			<text x="572.503" y="233.6864343156716" style="font-family: Times-Roman; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,467) scale(1,-1)">Prior 33.7%</text>
+		</g>
+	</g>
+</svg>

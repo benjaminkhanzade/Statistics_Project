@@ -156,10 +156,11 @@ def regression_analysis(ids, response, predictors, mask, rng):
     matrices = {key: np.column_stack([np.ones(mask.sum()), *[predictors[term][mask] for term in terms]])
                 for key, terms in specs.items()}
     draws = rng.integers(len(response), size=(BOOT, len(response)))
-    models, fits = {}, {}
+    models, fits, bootstrap_fit = {}, {}, {}
     for key, matrix in matrices.items():
         fit = fits[key] = ols(matrix, response)
         resampled = np.array([ols(matrix[index], response[index], False) for index in draws])
+        bootstrap_fit[key] = resampled[:, -2:]
         models[key] = {name: fit[name] for name in ('n', 'df', 'sse', 'r2', 'rse')}
         models[key].update(r2_ci=interval(resampled[:, -2]), rse_ci=interval(resampled[:, -1]),
                            coefficients=[dict(term=term, estimate=fit['beta'][i], se=fit['se'][i],
@@ -204,9 +205,16 @@ def regression_analysis(ids, response, predictors, mask, rng):
     adjusted = fits['Volume + age + education']['beta']
     covariate_slope = np.array([ols(matrices['Simple volume'], matrix[:, j], False)[1] for j in (3, 4)])
     correction = residual_correction(response, matrix, main, order, bins, draws, fits)
+    comparisons = []
+    for base, expanded in [('Simple volume', 'Volume + age + education'),
+                           ('UDS only', 'UDS + MRI'), ('MRI only', 'UDS + MRI')]:
+        comparisons.append(dict(base=base, expanded=expanded,
+                                delta_r2=fits[expanded]['r2']-fits[base]['r2'],
+                                delta_rse=fits[expanded]['rse']-fits[base]['rse'],
+                                ci=interval(bootstrap_fit[expanded]-bootstrap_fit[base])))
     return dict(models=models, diagnostics=diagnostics, influence=audit_rows, residual_bins=bins,
                 boundary_predictions=int(((main['fit'] < 0) | (main['fit'] > 30)).sum()),
-                correction=correction, prediction=prediction, correlations=correlations,
+                correction=correction, prediction=prediction, correlations=correlations, comparisons=comparisons,
                 vif=dict(zip(specs['UDS + MRI'], vif)), correlation_matrix=correlation_matrix,
                 omitted_variable=dict(covariate_slopes=covariate_slope,
                                       contributions=covariate_slope*adjusted[2:],
@@ -638,6 +646,10 @@ def build_report(result, figures):
     table('Table 1. Model fit and 95% percentile intervals', ['Model', 'R² [interval]', 'Residual SE, points [interval]'],
           [[name, f'{row["r2"]:.3f} {format_ci(row["r2_ci"])}', f'{row["rse"]:.3f} {format_ci(row["rse_ci"])}']
            for name, row in models.items()])
+    table('Table 1b. Change when expanding a model (paired 95% bootstrap intervals)',
+          ['Base model → expanded model', 'Change in R²', 'Change in residual SE'],
+          [[f'{row["base"]} → {row["expanded"]}', f'{row["delta_r2"]:+.3f} {format_ci(row["ci"][0])}',
+            f'{row["delta_rse"]:+.3f} {format_ci(row["ci"][1])}'] for row in reg['comparisons']])
     for label, names in [('2a', ('UDS only', 'MRI only', 'UDS + MRI')), ('2b', tuple(name for name in models
                                                                            if name not in ('UDS only', 'MRI only', 'UDS + MRI')))]:
         table(f'Table {label}. OLS coefficients and 95% HC3 intervals', ['Model / term', 'Estimate', 'HC3 interval'],
@@ -658,9 +670,9 @@ def build_report(result, figures):
            for name, row in reg['diagnostics'].items()])
     p(f'The results JSON records all {len(reg["influence"])} individually flagged IDs and both exact leave-one-out '
       'slope changes. Table 4 shows the five largest Cook distances; deltas describe diagnostic refits only.')
-    table('Table 4. Most influential cases by Cook distance', ['NACCID', 'Cook D', 'Leverage', 'DFFITS', 'Δ vol.', 'Δ thick.'],
-          [[row['naccid'], *[f'{row[key]:.4f}' for key in ('cook', 'leverage', 'dffits', 'delta_volume', 'delta_thickness')]]
-           for row in reg['influence'][:5]])
+    table('Table 4. Most influential cases by Cook distance', ['Audit rank', 'Cook D', 'Leverage', 'DFFITS', 'Δ vol.', 'Δ thick.'],
+          [[rank, *[f'{row[key]:.4f}' for key in ('cook', 'leverage', 'dffits', 'delta_volume', 'delta_thickness')]]
+           for rank, row in enumerate(reg['influence'][:5], 1)])
     fig('residuals', 'Figure 3. Residuals and six binned means; dark line is zero.')
     fig('qq', 'Figure 4. Observed deleted residual quantiles; orange gives the standard normal reference.')
     fig('influence', 'Figure 5. Leverage versus Cook distance.')
@@ -713,6 +725,13 @@ def build_report(result, figures):
       'visit nor the amount of time between UDS and MRI can be verified. Invalid values are excluded by the '
       'ranges in the project card, with a common regression sample. Geometry requires positive, finite measurements '
       'for all regions in both views. Exclusion counts can overlap.')
+    heading('Course rubric crosswalk | Phase 4')
+    table('amarpr.pdf, pages 13–15: official Path C requirements',
+          ['Official tasks', 'Report evidence'],
+          [['Common 1 / 2–3 / 4 / 5 / 6', 'Sections 1 / 2 / 3 / 4 / 5'],
+           ['Common 7–11', 'Sections 7–11'],
+           ['NACC C1 / C2–C4 / C5 / C6', 'Sections 1 / 6 / 12 / 7'],
+           ['Geometry extension', 'G1–G5; supplemental to the course rubric']])
     geometry_report(p, heading, table, fig, geo, simple)
     p(f'Reproducibility and assumptions. Run python src/phase4_analysis.py from the repository root. Seed {SEED}. '
       f'Use {BOOT:,} paired participant bootstrap draws for regression/correlation and within-group, fixed-map draws '
@@ -901,6 +920,7 @@ def main():
         json.dumps(result, default=lambda value: value.tolist(), ensure_ascii=False, allow_nan=False, indent=2)+'\n',
         encoding='utf-8')
     print(f'Phase 4: {audit["regression"]} regression rows; {audit["geometric"]} geometric rows.')
+    return result
 
 
 if __name__ == '__main__':

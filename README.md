@@ -79,10 +79,10 @@ The commands do not modify source data. Paths are resolved relative to the repos
 
 | Phase | Analysis | Regenerate after installing requirements |
 | --- | --- | --- |
-| 1 | Descriptive analysis | `python src/phase1_analysis.py` and `python src/build_phase1_report.py` |
-| 2 | Probability | `python src/phase2_analysis.py` |
-| 3 | Statistical inference | `python src/phase3_analysis.py` |
-| 4 | MoCA regression and morphology geometry | `python src/phase4_analysis.py` |
+| 1 | [Descriptive analysis](reports/phase1.pdf) | `python src/phase1_analysis.py` and `python src/build_phase1_report.py` |
+| 2 | [Probability](reports/phase2.pdf) | `python src/phase2_analysis.py` |
+| 3 | [Statistical inference](reports/phase3.pdf) | `python src/phase3_analysis.py` |
+| 4 | [MoCA regression and morphology geometry](reports/phase4.pdf) | `python src/phase4_analysis.py` |
 | 5 | Planned | — |
 
 To regenerate Phase 4 from the repository root:
@@ -95,6 +95,14 @@ python src/phase4_analysis.py
 Phase 4 writes [the PDF report](reports/phase4.pdf), [results JSON](reports/phase4/phase4_results.json),
 and [SVG and PDF figures](figures/phase4/). The results include a participant-level influence audit;
 keep it with the local study files. The script reads only the supplied CSVs and uses seed 42.
+Open the [Phase 4 notebook](notebooks/phase4_regression_geometry.ipynb) in Jupyter
+using a kernel with the installed project dependencies. **Run All** regenerates the analysis,
+then displays selected tables and all Phase 4 figures. The report separates the course
+requirements from the optional geometry and includes their crosswalk.
+
+The [course checklist](COURSE_CHECKLIST.md) maps the Path C requirements to evidence
+across the four reports. Build a local coursework archive with
+`python src/build_course_archive.py` after regenerating the reports.
 
 The two participant-level CSV files each contain 1,237 rows and 1,237 unique IDs, linked one-to-one by `NACCID`. The 62×62 adjacency matrix has no participant ID and is not used in participant-level Phase 1 analyses. Visit IDs and dates, scan dates, collection period, and the subset-specific data guide were not supplied.
 

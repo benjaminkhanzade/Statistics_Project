@@ -758,6 +758,14 @@
       }
     ]
   },
+  "cohort_audit": {
+    "uds": 1237,
+    "mri": 1237,
+    "linked": 1237,
+    "age_eligible": 864,
+    "invalid_moca": 8,
+    "invalid_volume": 0
+  },
   "sampling_distribution_volume_mean_difference": {
     "estimate": 246.24529020362365,
     "n_first": 567,

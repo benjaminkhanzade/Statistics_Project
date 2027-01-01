@@ -161,50 +161,77 @@ def qqplot(values, title, xlabel, path):
 
 
 def new_figures(pairs_status, result):
-    """Regression scatter (colored by NACCUDSD) and Bayes posterior bars."""
+    """Render the stratified scatter and Bayes plot with the report dependencies."""
     import numpy as np
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
     from scipy import stats as sps
-    cr = result["correlation"]; bv = result["bayes_verification"]
-    x = np.array([t[0] for t in pairs_status]); y = np.array([t[1] for t in pairs_status])
-    st = np.array([t[2] for t in pairs_status])
-    fig, ax = plt.subplots(figsize=(9, 5.8))
-    colors_ = {1: "#2a9d8f", 2: "#e9c46a", 3: "#f4a261", 4: "#d1495b"}
-    rng = np.random.default_rng(2)
-    for code in (1, 2, 3, 4):
-        mk = st == code
-        if mk.any():
-            ax.scatter(x[mk] + rng.uniform(-.2, .2, mk.sum()), y[mk], s=14, alpha=.55,
-                       color=colors_[code], label=f"{STATUS[code]} (n={int(mk.sum())})", linewidths=0)
-    lr = sps.linregress(x, y); xs = np.linspace(x.min(), x.max(), 200)
-    n = len(x); resid = y - (lr.intercept + lr.slope * x); s_err = np.sqrt((resid ** 2).sum() / (n - 2))
-    se = s_err * np.sqrt(1 / n + (xs - x.mean()) ** 2 / ((x - x.mean()) ** 2).sum())
-    t = sps.t.ppf(.975, n - 2); fit = lr.intercept + lr.slope * xs
-    ax.fill_between(xs, fit - t * se, fit + t * se, color="#18324b", alpha=.25, label="95% CI of fitted mean")
-    ax.plot(xs, fit, color="#18324b", lw=2, label="Linear regression")
-    ax.text(.03, .97, f"Pearson r = {cr['pearson_r']:.3f}\np = {cr['pearson_p']:.2e}\nn = {cr['n']}",
-            transform=ax.transAxes, va="top", bbox=dict(boxstyle="round", fc="white", ec="#ccd5de"))
-    ax.set_xlabel("MOCATOTS (score points; horizontal jitter ±0.2 for display only)")
-    ax.set_ylabel("Bilateral entorhinal volume (mm³)")
-    ax.set_title("MoCA vs. bilateral entorhinal volume, colored by NACCUDSD")
-    ax.legend(loc="lower right", fontsize=8); ax.grid(alpha=.25); fig.tight_layout()
-    for ext in ("svg", "png", "pdf"):
-        fig.savefig(FIG / f"moca_volume_scatter_regression.{ext}", dpi=150)
-    plt.close(fig)
-    fig, ax = plt.subplots(figsize=(7.5, 5.2))
-    vals = [100 * bv["P_A_given_B_bayes"], 100 * result["probabilities"]["P_A_given_not_B"]["value"]]
-    bars = ax.bar(["P(impaired | low volume)", "P(impaired | high volume)"], vals, color=["#d1495b", "#247ba0"], width=.55)
-    ax.axhline(100 * bv["P_A"], color="#18324b", ls="--", lw=1.8, label=f"Prior P(impaired) = {100*bv['P_A']:.1f}%")
-    for b_, v_ in zip(bars, vals):
-        ax.text(b_.get_x() + b_.get_width() / 2, v_ + 1, f"{v_:.1f}%", ha="center", fontweight="bold")
-    ax.set_ylim(0, max(vals) + 12); ax.set_ylabel("Probability (%)")
-    ax.set_title("Bayes posterior: impairment probability by volume group")
-    ax.legend(loc="upper right"); ax.grid(axis="y", alpha=.25); fig.tight_layout()
-    for ext in ("svg", "png", "pdf"):
-        fig.savefig(FIG / f"bayes_posterior.{ext}", dpi=150)
-    plt.close(fig)
+    from reportlab.graphics import renderPDF, renderSVG
+    from reportlab.graphics.shapes import Drawing, String, Line, Rect, Circle, Polygon
+    from reportlab.lib.colors import HexColor
+
+    ink = HexColor('#18324b')
+    palette = [HexColor(value) for value in ('#2a9d8f', '#998235', '#d47738', '#d1495b')]
+    light = HexColor('#dbe6ec')
+
+    def frame(title, xlabel, ylabel):
+        drawing = Drawing(640, 380)
+        drawing.add(String(320, 355, title, textAnchor='middle', fontSize=15, fillColor=ink))
+        drawing.add(String(320, 19, xlabel, textAnchor='middle', fontSize=10))
+        drawing.add(String(14, 194, ylabel, angle=90, textAnchor='middle', fontSize=10))
+        return drawing
+
+    def save(name, drawing):
+        renderPDF.drawToFile(drawing, str(FIG / f'{name}.pdf'))
+        renderSVG.drawToFile(drawing, str(FIG / f'{name}.svg'))
+
+    scores, volumes, status = np.array(pairs_status).T
+    fit = sps.linregress(scores, volumes)
+    grid = np.linspace(scores.min(), scores.max(), 60)
+    fitted = fit.intercept + fit.slope*grid
+    resid = volumes - (fit.intercept + fit.slope*scores)
+    count = len(scores)
+    margin = sps.t.ppf(.975, count-2)*np.sqrt(np.sum(resid**2)/(count-2) *
+                                             (1/count+(grid-scores.mean())**2/np.sum((scores-scores.mean())**2)))
+    xlo, xhi = scores.min()-.3, scores.max()+.3
+    ylo, yhi = min(volumes.min(), min(fitted-margin)), max(volumes.max(), max(fitted+margin))
+    px = lambda value: 72+545*(value-xlo)/(xhi-xlo)
+    py = lambda value: 60+254*(value-ylo)/(yhi-ylo)
+    scatter = frame('MoCA and bilateral entorhinal volume',
+                    'MoCA (points; display jitter only)', 'Bilateral volume (mm³)')
+    for value in np.linspace(ylo, yhi, 6):
+        scatter.add(Line(72, py(value), 617, py(value), strokeColor=light))
+        scatter.add(String(65, py(value)-3, f'{value:.0f}', textAnchor='end', fontSize=8))
+    for value in range(10, 31, 5):
+        scatter.add(String(px(value), 46, str(value), textAnchor='middle', fontSize=8))
+    polygon = list(zip(px(grid), py(fitted+margin))) + list(zip(px(grid[::-1]), py((fitted-margin)[::-1])))
+    scatter.add(Polygon([value for point in polygon for value in point], fillColor=light, strokeColor=None))
+    generator = np.random.default_rng(2)
+    for score, volume, group in zip(scores+generator.uniform(-.2, .2, count), volumes, status):
+        scatter.add(Circle(px(score), py(volume), 1.7, fillColor=palette[int(group)-1],
+                           strokeColor=None, fillOpacity=.55))
+    scatter.add(Line(px(grid[0]), py(fitted[0]), px(grid[-1]), py(fitted[-1]), strokeColor=ink))
+    for index, color in enumerate(palette, 1):
+        left = 74+(index-1)*140
+        scatter.add(Circle(left, 333, 3, fillColor=color, strokeColor=None))
+        scatter.add(String(left+7, 330, STATUS[index], fontSize=8))
+    save('moca_volume_scatter_regression', scatter)
+
+    bayes = result['bayes_verification']
+    values = [100*bayes['P_A_given_B_bayes'], 100*result['probabilities']['P_A_given_not_B']['value']]
+    prior = 100*bayes['P_A']
+    upper = max(values)+10
+    py = lambda value: 60+254*value/upper
+    posterior = frame('Empirical probability of MCI or dementia', 'Bilateral volume group', 'Probability (%)')
+    for value in range(0, int(upper), 10):
+        posterior.add(Line(72, py(value), 617, py(value), strokeColor=light))
+        posterior.add(String(65, py(value)-3, str(value), textAnchor='end', fontSize=8))
+    for center, value, label, color in zip((228, 453), values, ('At or below median', 'Above median'),
+                                          (palette[3], palette[0])):
+        posterior.add(Rect(center-52, 60, 104, py(value)-60, fillColor=color, strokeColor=None))
+        posterior.add(String(center, py(value)+7, f'{value:.1f}%', textAnchor='middle'))
+        posterior.add(String(center, 43, label, textAnchor='middle', fontSize=9))
+    posterior.add(Line(72, py(prior), 617, py(prior), strokeColor=ink, strokeDashArray=[4, 3]))
+    posterior.add(String(616, py(prior)+4, f'Prior {prior:.1f}%', textAnchor='end', fontSize=9))
+    save('bayes_posterior', posterior)
 
 
 def main():
@@ -374,7 +401,7 @@ def write_report_tex(r):
 \begin{abstract}This report describes empirical probabilities, Bayes' theorem, a binomial model, normality checks, and the covariance of MoCA score and bilateral entorhinal volume among linked participants aged 65 years or older. The analysis is descriptive and does not estimate general-population prevalence or causal effects. Figure paths are relative to the \texttt{reports/} directory, so compile with \texttt{cd reports \&\& pdflatex phase2.tex}.\end{abstract}
 
 \section{Introduction and biomedical context}
-Atrophy of the entorhinal cortex is among the earliest structural changes in Alzheimer's disease, and it precedes widespread neocortical loss. The Montreal Cognitive Assessment (MoCA) is a brief cognitive screening instrument that is sensitive to mild cognitive impairment. If smaller entorhinal volume goes together with worse cognition, then knowing a person's volume group should change the probability that the person has MCI or dementia. Probability theory states that question precisely: it gives the prior $P(A)$, the conditional probability $P(A\mid B)$ and a rule, Bayes' theorem, for moving between $P(B\mid A)$ and $P(A\mid B)$. The same cohort supports a distribution check of both measurements and a covariance estimate. Among unique participants aged at least 65 in the supplied linked subset, the question is: how do empirical probabilities of MCI or dementia vary across entorhinal volume groups, and how are MoCA and volume distributed and associated? Phase 1 conventions are retained: NACCID is the participant key, NACCAGE $\geq65$, MOCATOTS is valid only in $[0,30]$, and bilateral volume is the arithmetic mean of valid positive left and right values. NACCUDSD codes are 1 Normal, 2 Impaired not MCI, 3 MCI, 4 Dementia.
+Among unique participants aged at least 65 in the supplied linked subset, how do empirical probabilities of MCI or dementia vary across entorhinal volume groups, and how are MoCA and volume distributed and associated? Phase 1 conventions are retained: NACCID is the participant key, NACCAGE $\geq65$, MOCATOTS is valid only in $[0,30]$, and bilateral volume is the arithmetic mean of valid positive left and right values. NACCUDSD codes are 1 Normal, 2 Impaired not MCI, 3 MCI, 4 Dementia.
 
 \section{Data, linkage, and sample sizes}
 Each CSV has one row per unique NACCID. The script checks uniqueness and NACCUDSD agreement, links by ID, and applies the age rule. The files lack visit identifiers, visit dates, and MRI scan dates, so baseline status and UDS--MRI contemporaneity cannot be established. The UDS file is processed and imputed, and the imputation method is not available. The subset is a clinical/research subset, not a probability sample of older adults.
@@ -385,7 +412,7 @@ UDS input records & <<flow0>>\\ MRI input records & <<flow1>>\\ Matched unique p
 Define the two events on the common valid subset of $n=<<n>>$ participants:
 \[A=\{\mathrm{NACCUDSD}\in\{3,4\}\}\ \text{(MCI or dementia)},\qquad B=\{\mathrm{bilateral\_entorhinal\_volume}\leq <<median>>\ \mathrm{mm}^3\}\ \text{(at or below the median)}.\]
 The threshold <<median>>~mm$^3$ is the median of the <<nvol>> valid volumes. Because <<ties>> observations equal the median exactly, ties go to $B$, so $B$ contains <<nB>> participants rather than exactly half. Table~\ref{tab:2x2} shows counts and row percentages.
-\begin{table}[H]\centering\caption{Cognitive status by volume group, counts and row percentages ($n=<<n>>$)}\label{tab:2x2}\begin{tabular}{lrrrrr}\toprule Group & Impaired ($A$) & Normal ($A^c$) & Total & Impaired \% & Normal \%\\\midrule
+\begin{table}[H]\centering\caption{Cognitive status by volume group, counts and row percentages ($n=<<n>>$)}\label{tab:2x2}\begin{tabular}{lrrrrr}\toprule Group & MCI/dementia ($A$) & Status 1 or 2 & Total & $A$ \% & $A^c$ \%\\\midrule
 Low volume ($B$) & <<n11>> & <<n01>> & <<nlow>> & <<lowA_pct>> & <<lowN_pct>>\\ High volume ($B^c$) & <<n10>> & <<n00>> & <<nhigh>> & <<highA_pct>> & <<highN_pct>>\\ Total & <<nA>> & <<nnA>> & <<n>> & <<totA_pct>> & <<totN_pct>>\\\bottomrule\end{tabular}\end{table}
 \begin{align*}
 P(A)&=\tfrac{<<nA>>}{<<n>>}=<<pA>>, & P(A^c)&=1-P(A)=\tfrac{<<nnA>>}{<<n>>}=<<pnA>>,\\
@@ -425,7 +452,7 @@ Both Shapiro--Wilk tests reject normality. MoCA is strongly left skewed with a c
 \section{Covariance and correlation}
 For paired observations $(x_i,y_i)$ of MoCA and volume, the sample covariance and the Pearson correlation are
 \[\hat\sigma_{XY}=\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar x)(y_i-\bar y),\qquad r=\frac{\hat\sigma_{XY}}{\hat\sigma_X\hat\sigma_Y}.\]
-Only <<cn>> participants have both a valid MoCA and a valid volume, so $n=<<cn>>$ here. The results are $\hat\sigma_{XY}=<<cov>>$ points$\cdot$mm$^3$, Pearson $r=<<pr>>$ ($p=<<pp>>$) and Spearman $\rho=<<sr>>$ ($p=<<sp>>$). The association is positive: larger entorhinal volume goes with higher MoCA. It is weak to modest, since $r^2=<<r2>>$ means about <<r2pct>>\% of the variance is shared linearly. Spearman is slightly larger than Pearson, which is consistent with a skewed MoCA. Correlation does not imply causation: age, education, and other factors may influence both measures. Figure~\ref{fig:scatter} shows the data with the fitted line and its 95\% confidence band; MoCA values are integers, so a small horizontal jitter is applied for display only.
+Among <<cn>> valid pairs, sample covariance is <<cov>> points$\cdot$mm$^3$, Pearson $r=<<pr>>$ and Spearman $\rho=<<sr>>$. The association is positive, with $r^2=<<r2>>$. Age, education and other factors may influence both measures. Figure~\ref{fig:scatter} shows the fitted line and its 95\% confidence band. Small horizontal jitter helps show ties and changes only the display.
 \begin{figure}[H]\centering\includegraphics[width=.9\linewidth]{../figures/phase2/moca_volume_scatter_regression.pdf}\caption{MoCA versus bilateral entorhinal volume colored by NACCUDSD, with linear regression and 95\% confidence band.}\label{fig:scatter}\end{figure}
 
 \section{Limitations}
@@ -560,12 +587,12 @@ def build_pdf(r):
         story.append(Image(str(FIG/(name+".png")),width=w,height=w*ih/iw));P(f"<i>{cap}</i>","Small")
     P("Phase 2: Probability Analysis of MoCA and Entorhinal Volume","Title")
     section("1. Introduction and biomedical context")
-    P("Atrophy of the entorhinal cortex is among the earliest structural changes in Alzheimer's disease, and MoCA is a brief cognitive screening instrument. If smaller entorhinal volume goes with worse cognition, the volume group should change the probability of MCI or dementia. Probability theory makes this precise through P(A), P(A|B), and Bayes' theorem. The same cohort supports distribution checks and a covariance estimate. Question: among linked participants aged 65 or older, how do empirical probabilities of MCI or dementia vary across volume groups, and how are MoCA and volume distributed and associated?")
+    P("Among linked participants aged 65 or older, how do empirical probabilities of MCI or dementia vary across entorhinal volume groups, and how are MoCA and volume distributed and associated? The analysis compares P(A) and P(A|B), checks selected distributions, and estimates covariance.")
     P("Conventions follow Phase 1: NACCID is the participant key, NACCAGE ≥ 65, MOCATOTS is valid only in [0,30], and bilateral volume is the mean of positive left and right entorhinal volumes. The files lack visit IDs/dates and MRI scan dates, so baseline status and UDS/MRI contemporaneity cannot be established. The UDS file is processed/imputed, and the subset is a clinical/research subset, not a representative sample.","Small")
     table([["Stage","n"]]+[[q["step"],str(q["n"])] for q in r["flow"]],[5.2*inch,1.1*inch])
     section("2. Events and basic probabilities")
     P(f"A = {{NACCUDSD ∈ {{3,4}}}} (MCI or dementia). B = {{bilateral entorhinal volume ≤ {ev['median_mm3']:.0f} mm³}} (at or below the median of {ev['volume_median_n']} valid volumes). {ev['equal_to_median_n']} observations equal the median and are assigned to B, so B has {n11+n01} members rather than exactly half. Common denominator n={n}.")
-    table([["Group","Impaired (A)","Normal (A^c)","Total","Impaired %","Normal %"],
+    table([["Group","MCI/dementia (A)","Status 1 or 2","Total","A (%)","Complement (%)"],
            ["Low volume (B)",str(n11),str(n01),str(n11+n01),f"{100*n11/(n11+n01):.2f}",f"{100*n01/(n11+n01):.2f}"],
            ["High volume (B^c)",str(n10),str(n00),str(n10+n00),f"{100*n10/(n10+n00):.2f}",f"{100*n00/(n10+n00):.2f}"],
            ["Total",str(n11+n10),str(n01+n00),str(n),f"{100*pA:.2f}",f"{100*(1-pA):.2f}"]])
@@ -592,7 +619,7 @@ def build_pdf(r):
     fig("volume_qq",300,"Figure 7. Normal Q-Q plot of bilateral volume; the upper tail is heavier than normal.")
     section("6. Covariance and correlation")
     P("Sample covariance: σ̂_XY = (1/(n-1)) Σ (x_i − x̄)(y_i − ȳ). Pearson correlation: r = σ̂_XY / (σ̂_X σ̂_Y).")
-    P(f"Only {co['n']} participants have both a valid MoCA and valid volume (8 lack MoCA), so n={co['n']}. σ̂_XY = {co['covariance']:.2f} points·mm³; Pearson r = {co['pearson_r']:.4f} (p = {sci(co['pearson_p'])}); Spearman ρ = {co['spearman_r']:.4f} (p = {sci(co['spearman_p'])}). The association is positive and weak to modest: r² = {co['pearson_r']**2:.3f}, about {100*co['pearson_r']**2:.1f}% shared variance. Correlation is not causation; age, education, and other factors may affect both measures. MoCA values are integers, so display jitter of ±0.2 is applied in the figure only.")
+    P(f"Among {co['n']} valid pairs, sample covariance is {co['covariance']:.2f} points·mm³; Pearson r = {co['pearson_r']:.4f} and Spearman rho = {co['spearman_r']:.4f}. The association is positive, with r² = {co['pearson_r']**2:.3f}. Age, education, and other factors may affect both measures. Display jitter helps show tied scores; neither scores nor summary calculations are changed.")
     fig("moca_volume_scatter_regression",400,"Figure 8. MoCA versus bilateral volume colored by NACCUDSD, with linear regression and 95% confidence band.")
     section("7. Limitations")
     P("The median threshold for B is a convenient but arbitrary choice; another cut point, or treating volume as continuous, could change P(A|B). Ties at the median also make the groups unequal.")
